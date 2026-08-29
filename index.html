@@ -377,6 +377,35 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   .chip span{padding:10px 14px;font-size:15px}
 }
 
+
+/* ---- başlık renk şeridi ---- */
+.serit{height:5px;border-radius:3px;margin-top:20px;
+  background:linear-gradient(90deg,var(--yesil) 0 33.34%,var(--turuncu) 33.34% 66.67%,
+    var(--mavi) 66.67% 100%)}
+
+/* ---- hafta görseli ---- */
+.wk-banner{position:relative;border-radius:13px;overflow:hidden;margin-bottom:20px;
+  border:1px solid var(--line);aspect-ratio:800/170;background:var(--sunk)}
+.wk-gorsel{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wk-banner .kapak{position:absolute;inset:auto 0 0 0;padding:16px 20px;
+  background:linear-gradient(0deg,rgba(6,10,16,.86),rgba(6,10,16,.42) 60%,transparent);
+  color:#fff}
+.wk-banner .kapak .no{font:600 11px/1 "Source Sans 3",sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.85}
+.wk-banner .kapak h2{font:700 clamp(24px,4.2vw,34px)/1.1 Bitter,Georgia,serif;
+  margin:6px 0 4px;color:#fff;letter-spacing:-.01em}
+.wk-banner .kapak p{margin:0;font-size:14px;opacity:.9}
+@media (max-width:620px){ .wk-banner{aspect-ratio:2.2/1} }
+
+/* ---- rapor düğmesi: gerçek buton ---- */
+.wk-rapor button{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--yesil-bg);color:var(--yesil);border:1px solid var(--yesil-line);
+  border-style:solid;border-radius:11px;padding:15px 26px;
+  font:600 15.5px/1.2 "Source Sans 3",sans-serif;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s}
+.wk-rapor button:hover{background:var(--yesil);color:#fff;border-color:var(--yesil)}
+.wk-rapor button svg{width:19px;height:19px;flex:none}
+
 @media print{
   .toggles,.arc{display:none}
   .mod-body{display:block!important}
@@ -390,6 +419,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     <h1>Ekim Müfredatı</h1>
     <p class="lede">Dört hafta, üç modül, iki kademe. Her hafta bir ders, bir atölye
       ve bir oyunla işlenir. Haftayı ve kademeyi seçin, modüle tıklayarak açın.</p>
+    <div class="serit"></div>
     <div class="toggles" id="anaSecim">
       <div class="seg" role="group" aria-label="Görünüm">
         <button type="button" data-gorunum="mufredat" aria-pressed="true">Müfredat</button>
@@ -409,11 +439,37 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
   <main id="panels">
     <section class="wk" data-kademe="ilkokul" data-hafta="1" hidden>
-      <header class="wk-head">
-        <span class="wk-no">1. hafta</span>
-        <h2>OKU</h2>
-        <p>İlk vahiy · İlmin değeri · Azim · Hedef · Okul ahlakı</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gece göğü altında dağlar ve ışık sızan mağara ağzı">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0E2138"/><stop offset="1" stop-color="#2E5675"/></linearGradient>
+  <radialGradient id="g1i" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFDFA0" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#FFDFA0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g1)"/>
+<circle cx="648" cy="38" r="17" fill="#FFF3D2" opacity=".95"/>
+<circle cx="638" cy="33" r="14" fill="#16304C" opacity=".9"/>
+<g fill="#fff">
+  <circle cx="92" cy="28" r="1.7" opacity=".85"/><circle cx="168" cy="52" r="1.2" opacity=".6"/>
+  <circle cx="243" cy="22" r="1.5" opacity=".75"/><circle cx="322" cy="46" r="1.1" opacity=".5"/>
+  <circle cx="404" cy="26" r="1.6" opacity=".8"/><circle cx="486" cy="55" r="1.2" opacity=".55"/>
+  <circle cx="556" cy="30" r="1.3" opacity=".65"/><circle cx="722" cy="60" r="1.4" opacity=".6"/>
+  <circle cx="60" cy="72" r="1.1" opacity=".45"/><circle cx="760" cy="26" r="1.5" opacity=".7"/>
+</g>
+<path d="M0 118 L120 58 L232 118 L340 74 L452 122 L560 80 L680 124 L800 88 L800 170 L0 170Z" fill="#1B3A56"/>
+<path d="M0 148 L96 92 L206 146 L318 104 L430 150 L548 108 L668 152 L800 118 L800 170 L0 170Z" fill="#122942"/>
+<ellipse cx="318" cy="170" rx="62" ry="46" fill="url(#g1i)"/>
+<path d="M292 170 Q292 128 318 128 Q344 128 344 170Z" fill="#0A1725"/>
+<path d="M306 170 Q306 142 318 142 Q330 142 330 170Z" fill="#FFDFA0" opacity=".6"/>
+</svg>
+        <div class="kapak">
+          <span class="no">1. hafta</span>
+          <h2>OKU</h2>
+          <p>İlk vahiy · İlmin değeri · Azim · Hedef · Okul ahlakı</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -494,14 +550,51 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="1. Hafta — OKU">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="2" hidden>
-      <header class="wk-head">
-        <span class="wk-no">2. hafta</span>
-        <h2>EDEP</h2>
-        <p>Arkadaşlık · Kardeşlik · Kul hakkı · Anne-baba hakkı</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Akşam vakti mahalle silueti, pencereleri yanan evler">
+<defs>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#26405F"/><stop offset=".58" stop-color="#7A5A6E"/>
+    <stop offset="1" stop-color="#D9926A"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g2)"/>
+<circle cx="118" cy="52" r="15" fill="#FFEFD2" opacity=".9"/>
+<g fill="#1A2740" opacity=".55">
+  <path d="M0 122 L70 96 L150 122 L236 100 L320 124 L410 102 L500 126 L590 104 L680 126 L800 108 L800 170 L0 170Z"/>
+</g>
+<g fill="#101B2E">
+  <rect x="34" y="112" width="86" height="58"/><path d="M28 112 L77 84 L126 112Z"/>
+  <rect x="140" y="96" width="74" height="74"/><path d="M134 96 L177 70 L220 96Z"/>
+  <rect x="234" y="118" width="96" height="52"/><path d="M228 118 L282 90 L336 118Z"/>
+  <rect x="350" y="88" width="80" height="82"/><path d="M344 88 L390 60 L436 88Z"/>
+  <rect x="450" y="114" width="92" height="56"/><path d="M444 114 L496 86 L548 114Z"/>
+  <rect x="562" y="100" width="76" height="70"/><path d="M556 100 L600 74 L644 100Z"/>
+  <rect x="658" y="120" width="108" height="50"/><path d="M652 120 L712 92 L772 120Z"/>
+  <rect x="196" y="52" width="9" height="46"/><path d="M200.5 38 L206 54 L195 54Z"/>
+</g>
+<g fill="#FFD79A">
+  <rect x="52" y="126" width="15" height="17" rx="2"/><rect x="84" y="126" width="15" height="17" rx="2"/>
+  <rect x="158" y="112" width="14" height="16" rx="2"/><rect x="186" y="112" width="14" height="16" rx="2"/>
+  <rect x="258" y="132" width="15" height="16" rx="2"/><rect x="294" y="132" width="15" height="16" rx="2"/>
+  <rect x="368" y="106" width="14" height="16" rx="2"/><rect x="398" y="106" width="14" height="16" rx="2"/>
+  <rect x="472" y="128" width="15" height="16" rx="2"/><rect x="506" y="128" width="15" height="16" rx="2"/>
+  <rect x="580" y="116" width="14" height="16" rx="2"/><rect x="610" y="116" width="14" height="16" rx="2"/>
+  <rect x="682" y="134" width="15" height="16" rx="2"/><rect x="722" y="134" width="15" height="16" rx="2"/>
+</g>
+<g fill="#FFD79A" opacity=".85">
+  <path d="M74 170 L74 150 Q82 141 90 150 L90 170Z"/>
+  <path d="M382 170 L382 148 Q390 139 398 148 L398 170Z"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">2. hafta</span>
+          <h2>EDEP</h2>
+          <p>Arkadaşlık · Kardeşlik · Kul hakkı · Anne-baba hakkı</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -584,14 +677,42 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="2. Hafta — EDEP">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="3" hidden>
-      <header class="wk-head">
-        <span class="wk-no">3. hafta</span>
-        <h2>FARKINDALIK</h2>
-        <p>Empati · Farklılıklara saygı · Zorbalıkla mücadele</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karanlıkta yukarıdan düşen ışık huzmesi">
+<defs>
+  <radialGradient id="g3" cx="0.5" cy="0.15" r="0.85">
+    <stop offset="0" stop-color="#7FB4E6" stop-opacity=".62"/>
+    <stop offset="0.55" stop-color="#2E5F92" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#050A12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="g3h" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#CFE4F7" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#CFE4F7" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="#050A12"/>
+<rect width="800" height="170" fill="url(#g3)"/>
+<path d="M372 0 L428 0 L520 170 L280 170Z" fill="url(#g3h)"/>
+<path d="M392 0 L408 0 L452 170 L348 170Z" fill="#DCEBF9" opacity=".22"/>
+<g fill="#CFE4F7">
+  <circle cx="400" cy="24" r="9" opacity=".9"/>
+  <circle cx="400" cy="24" r="18" opacity=".22"/>
+</g>
+<g fill="#0B1522">
+  <rect x="0" y="150" width="800" height="20"/>
+  <path d="M0 150 L800 150 L800 156 L0 156Z" opacity=".5"/>
+</g>
+<g stroke="#20344C" stroke-width="2" fill="none" opacity=".8">
+  <path d="M60 170 L60 128 M110 170 L110 138 M690 170 L690 132 M740 170 L740 142"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">3. hafta</span>
+          <h2>FARKINDALIK</h2>
+          <p>Empati · Farklılıklara saygı · Zorbalıkla mücadele</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -687,14 +808,42 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="3. Hafta — FARKINDALIK">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="4" hidden>
-      <header class="wk-head">
-        <span class="wk-no">4. hafta</span>
-        <h2>İBADET</h2>
-        <p>İbadet bilinci · Namaz · Dua · Şükür · Kur'an</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Akşam vakti cami silueti">
+<defs>
+  <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#20406A"/><stop offset=".55" stop-color="#B9713A"/>
+    <stop offset="1" stop-color="#EBAE66"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g4)"/>
+<circle cx="640" cy="62" r="19" fill="#FFF2CF" opacity=".92"/>
+<circle cx="631" cy="56" r="16" fill="#7A5433" opacity=".55"/>
+<g fill="#13223A">
+  <rect x="196" y="46" width="13" height="124"/>
+  <path d="M202.5 28 L210 48 L195 48Z"/><circle cx="202.5" cy="41" r="7"/>
+  <rect x="591" y="46" width="13" height="124"/>
+  <path d="M597.5 28 L605 48 L590 48Z"/><circle cx="597.5" cy="41" r="7"/>
+  <path d="M320 170 L320 112 Q400 56 480 112 L480 170Z"/>
+  <path d="M400 44 L405 60 L395 60Z"/>
+  <path d="M258 170 L258 134 Q292 104 326 134 L326 170Z"/>
+  <path d="M474 170 L474 134 Q508 104 542 134 L542 170Z"/>
+  <rect x="236" y="150" width="328" height="20"/>
+</g>
+<path d="M382 170 L382 138 Q400 122 418 138 L418 170Z" fill="#F3C489"/>
+<g fill="#F3C489" opacity=".75">
+  <path d="M296 170 L296 152 Q304 144 312 152 L312 170Z"/>
+  <path d="M488 170 L488 152 Q496 144 504 152 L504 170Z"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">4. hafta</span>
+          <h2>İBADET</h2>
+          <p>İbadet bilinci · Namaz · Dua · Şükür · Kur'an</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -792,14 +941,40 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="4. Hafta — İBADET">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="1" hidden>
-      <header class="wk-head">
-        <span class="wk-no">1. hafta</span>
-        <h2>OKU</h2>
-        <p>İlk vahiy · İlmin değeri · Azim · Hedef · Okul ahlakı</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gece göğü altında dağlar ve ışık sızan mağara ağzı">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0E2138"/><stop offset="1" stop-color="#2E5675"/></linearGradient>
+  <radialGradient id="g1i" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFDFA0" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#FFDFA0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g1)"/>
+<circle cx="648" cy="38" r="17" fill="#FFF3D2" opacity=".95"/>
+<circle cx="638" cy="33" r="14" fill="#16304C" opacity=".9"/>
+<g fill="#fff">
+  <circle cx="92" cy="28" r="1.7" opacity=".85"/><circle cx="168" cy="52" r="1.2" opacity=".6"/>
+  <circle cx="243" cy="22" r="1.5" opacity=".75"/><circle cx="322" cy="46" r="1.1" opacity=".5"/>
+  <circle cx="404" cy="26" r="1.6" opacity=".8"/><circle cx="486" cy="55" r="1.2" opacity=".55"/>
+  <circle cx="556" cy="30" r="1.3" opacity=".65"/><circle cx="722" cy="60" r="1.4" opacity=".6"/>
+  <circle cx="60" cy="72" r="1.1" opacity=".45"/><circle cx="760" cy="26" r="1.5" opacity=".7"/>
+</g>
+<path d="M0 118 L120 58 L232 118 L340 74 L452 122 L560 80 L680 124 L800 88 L800 170 L0 170Z" fill="#1B3A56"/>
+<path d="M0 148 L96 92 L206 146 L318 104 L430 150 L548 108 L668 152 L800 118 L800 170 L0 170Z" fill="#122942"/>
+<ellipse cx="318" cy="170" rx="62" ry="46" fill="url(#g1i)"/>
+<path d="M292 170 Q292 128 318 128 Q344 128 344 170Z" fill="#0A1725"/>
+<path d="M306 170 Q306 142 318 142 Q330 142 330 170Z" fill="#FFDFA0" opacity=".6"/>
+</svg>
+        <div class="kapak">
+          <span class="no">1. hafta</span>
+          <h2>OKU</h2>
+          <p>İlk vahiy · İlmin değeri · Azim · Hedef · Okul ahlakı</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -867,14 +1042,51 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="1. Hafta — OKU">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="2" hidden>
-      <header class="wk-head">
-        <span class="wk-no">2. hafta</span>
-        <h2>EDEP</h2>
-        <p>Arkadaşlık · Kardeşlik · Kul hakkı · Anne-baba hakkı</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Akşam vakti mahalle silueti, pencereleri yanan evler">
+<defs>
+  <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#26405F"/><stop offset=".58" stop-color="#7A5A6E"/>
+    <stop offset="1" stop-color="#D9926A"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g2)"/>
+<circle cx="118" cy="52" r="15" fill="#FFEFD2" opacity=".9"/>
+<g fill="#1A2740" opacity=".55">
+  <path d="M0 122 L70 96 L150 122 L236 100 L320 124 L410 102 L500 126 L590 104 L680 126 L800 108 L800 170 L0 170Z"/>
+</g>
+<g fill="#101B2E">
+  <rect x="34" y="112" width="86" height="58"/><path d="M28 112 L77 84 L126 112Z"/>
+  <rect x="140" y="96" width="74" height="74"/><path d="M134 96 L177 70 L220 96Z"/>
+  <rect x="234" y="118" width="96" height="52"/><path d="M228 118 L282 90 L336 118Z"/>
+  <rect x="350" y="88" width="80" height="82"/><path d="M344 88 L390 60 L436 88Z"/>
+  <rect x="450" y="114" width="92" height="56"/><path d="M444 114 L496 86 L548 114Z"/>
+  <rect x="562" y="100" width="76" height="70"/><path d="M556 100 L600 74 L644 100Z"/>
+  <rect x="658" y="120" width="108" height="50"/><path d="M652 120 L712 92 L772 120Z"/>
+  <rect x="196" y="52" width="9" height="46"/><path d="M200.5 38 L206 54 L195 54Z"/>
+</g>
+<g fill="#FFD79A">
+  <rect x="52" y="126" width="15" height="17" rx="2"/><rect x="84" y="126" width="15" height="17" rx="2"/>
+  <rect x="158" y="112" width="14" height="16" rx="2"/><rect x="186" y="112" width="14" height="16" rx="2"/>
+  <rect x="258" y="132" width="15" height="16" rx="2"/><rect x="294" y="132" width="15" height="16" rx="2"/>
+  <rect x="368" y="106" width="14" height="16" rx="2"/><rect x="398" y="106" width="14" height="16" rx="2"/>
+  <rect x="472" y="128" width="15" height="16" rx="2"/><rect x="506" y="128" width="15" height="16" rx="2"/>
+  <rect x="580" y="116" width="14" height="16" rx="2"/><rect x="610" y="116" width="14" height="16" rx="2"/>
+  <rect x="682" y="134" width="15" height="16" rx="2"/><rect x="722" y="134" width="15" height="16" rx="2"/>
+</g>
+<g fill="#FFD79A" opacity=".85">
+  <path d="M74 170 L74 150 Q82 141 90 150 L90 170Z"/>
+  <path d="M382 170 L382 148 Q390 139 398 148 L398 170Z"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">2. hafta</span>
+          <h2>EDEP</h2>
+          <p>Arkadaşlık · Kardeşlik · Kul hakkı · Anne-baba hakkı</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -947,14 +1159,42 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="2. Hafta — EDEP">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="3" hidden>
-      <header class="wk-head">
-        <span class="wk-no">3. hafta</span>
-        <h2>FARKINDALIK</h2>
-        <p>Empati · Farklılıklara saygı · Zorbalıkla mücadele</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karanlıkta yukarıdan düşen ışık huzmesi">
+<defs>
+  <radialGradient id="g3" cx="0.5" cy="0.15" r="0.85">
+    <stop offset="0" stop-color="#7FB4E6" stop-opacity=".62"/>
+    <stop offset="0.55" stop-color="#2E5F92" stop-opacity=".22"/>
+    <stop offset="1" stop-color="#050A12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="g3h" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#CFE4F7" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#CFE4F7" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="#050A12"/>
+<rect width="800" height="170" fill="url(#g3)"/>
+<path d="M372 0 L428 0 L520 170 L280 170Z" fill="url(#g3h)"/>
+<path d="M392 0 L408 0 L452 170 L348 170Z" fill="#DCEBF9" opacity=".22"/>
+<g fill="#CFE4F7">
+  <circle cx="400" cy="24" r="9" opacity=".9"/>
+  <circle cx="400" cy="24" r="18" opacity=".22"/>
+</g>
+<g fill="#0B1522">
+  <rect x="0" y="150" width="800" height="20"/>
+  <path d="M0 150 L800 150 L800 156 L0 156Z" opacity=".5"/>
+</g>
+<g stroke="#20344C" stroke-width="2" fill="none" opacity=".8">
+  <path d="M60 170 L60 128 M110 170 L110 138 M690 170 L690 132 M740 170 L740 142"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">3. hafta</span>
+          <h2>FARKINDALIK</h2>
+          <p>Empati · Farklılıklara saygı · Zorbalıkla mücadele</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -1028,14 +1268,42 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="3. Hafta — FARKINDALIK">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="4" hidden>
-      <header class="wk-head">
-        <span class="wk-no">4. hafta</span>
-        <h2>İBADET</h2>
-        <p>İbadet bilinci · Namaz · Dua · Şükür · Kur'an</p>
-      </header>
+      <div class="wk-banner">
+        <svg class="wk-gorsel" viewBox="0 0 800 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Akşam vakti cami silueti">
+<defs>
+  <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#20406A"/><stop offset=".55" stop-color="#B9713A"/>
+    <stop offset="1" stop-color="#EBAE66"/></linearGradient>
+</defs>
+<rect width="800" height="170" fill="url(#g4)"/>
+<circle cx="640" cy="62" r="19" fill="#FFF2CF" opacity=".92"/>
+<circle cx="631" cy="56" r="16" fill="#7A5433" opacity=".55"/>
+<g fill="#13223A">
+  <rect x="196" y="46" width="13" height="124"/>
+  <path d="M202.5 28 L210 48 L195 48Z"/><circle cx="202.5" cy="41" r="7"/>
+  <rect x="591" y="46" width="13" height="124"/>
+  <path d="M597.5 28 L605 48 L590 48Z"/><circle cx="597.5" cy="41" r="7"/>
+  <path d="M320 170 L320 112 Q400 56 480 112 L480 170Z"/>
+  <path d="M400 44 L405 60 L395 60Z"/>
+  <path d="M258 170 L258 134 Q292 104 326 134 L326 170Z"/>
+  <path d="M474 170 L474 134 Q508 104 542 134 L542 170Z"/>
+  <rect x="236" y="150" width="328" height="20"/>
+</g>
+<path d="M382 170 L382 138 Q400 122 418 138 L418 170Z" fill="#F3C489"/>
+<g fill="#F3C489" opacity=".75">
+  <path d="M296 170 L296 152 Q304 144 312 152 L312 170Z"/>
+  <path d="M488 170 L488 152 Q496 144 504 152 L504 170Z"/>
+</g>
+</svg>
+        <div class="kapak">
+          <span class="no">4. hafta</span>
+          <h2>İBADET</h2>
+          <p>İbadet bilinci · Namaz · Dua · Şükür · Kur'an</p>
+        </div>
+      </div>
       
       <article class="mod mod-yesil">
         <button class="mod-head" aria-expanded="false">
@@ -1110,7 +1378,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="4. Hafta — İBADET">Bu dersi yaptım — rapor ver →</button></div>
+        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button></div>
     </section></main>
 
     <section id="rapor" hidden>
