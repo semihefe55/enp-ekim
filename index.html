@@ -286,6 +286,97 @@ tbody tr:nth-child(even){background:var(--m-bg)}
   .mod-body{padding:6px 16px 22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- görünüm anahtarı ---- */
+.viewseg{margin-left:auto}
+/* ---- rapor düğmesi (hafta altı) ---- */
+.wk-rapor{margin:22px 0 8px;display:flex;justify-content:center}
+.wk-rapor button{appearance:none;cursor:pointer;background:var(--surface);
+  border:1px dashed var(--line);color:var(--ink2);border-radius:11px;
+  padding:14px 22px;font:600 15px/1.2 "Source Sans 3",sans-serif;
+  transition:border-color .15s,color .15s,background .15s}
+.wk-rapor button:hover{border-color:var(--yesil);color:var(--yesil);
+  background:var(--yesil-bg);border-style:solid}
+
+/* ---- form ---- */
+#raporForm{display:flex;flex-direction:column;gap:20px;max-width:680px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f>span{font:600 13.5px/1.3 "Source Sans 3",sans-serif;color:var(--ink2)}
+.f b{color:var(--turuncu);font-weight:700}
+input[type=text],input:not([type]),input[type=date],input[type=number],select,textarea{
+  font:400 15.5px/1.45 "Source Sans 3",sans-serif;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;
+  padding:11px 13px;width:100%;transition:border-color .15s,box-shadow .15s}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yesil);
+  box-shadow:0 0 0 3px var(--yesil-bg)}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
+
+.fs{border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:16px 18px 18px;margin:0}
+.fs legend{font:600 14.5px/1.3 "Source Sans 3",sans-serif;color:var(--ink);
+  padding:0 7px}
+.hint{font-size:13.5px;color:var(--ink3);margin:0 0 12px;max-width:62ch}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;padding:9px 15px;border:1px solid var(--line);
+  border-radius:8px;background:var(--ground);color:var(--ink2);
+  font:600 14.5px/1.2 "Source Sans 3",sans-serif;cursor:pointer;
+  transition:border-color .12s,background .12s,color .12s;user-select:none}
+.chip input:checked+span{background:var(--m,var(--yesil));border-color:var(--m,var(--yesil));
+  color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--m,var(--yesil));outline-offset:2px}
+.chip span:hover{border-color:var(--m,var(--yesil))}
+
+.mrate{--m:var(--ink2);border-left:4px solid var(--m);background:var(--m-bg,var(--sunk));
+  border-radius:0 10px 10px 0;padding:13px 15px;margin-bottom:11px}
+.mrate.mod-yesil{--m:var(--yesil);--m-bg:var(--yesil-bg)}
+.mrate.mod-turuncu{--m:var(--turuncu);--m-bg:var(--turuncu-bg)}
+.mrate.mod-mavi{--m:var(--mavi);--m-bg:var(--mavi-bg)}
+.mrate-t{display:block;font:600 15px/1.3 Bitter,Georgia,serif;color:var(--m);
+  margin-bottom:10px}
+.mrate-t em{font-style:normal;font-weight:400;font-size:13px;opacity:.75}
+.mrate .chip span{background:var(--surface)}
+
+.fbtn{display:inline-block;cursor:pointer;background:var(--surface);
+  border:1px solid var(--line);border-radius:9px;padding:11px 18px;
+  font:600 14.5px/1.2 "Source Sans 3",sans-serif;color:var(--ink2);
+  transition:border-color .15s,color .15s}
+.fbtn:hover{border-color:var(--yesil);color:var(--yesil)}
+.flist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fitem{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2);
+  background:var(--sunk);border-radius:8px;padding:8px 11px}
+.fitem b{font-weight:600;color:var(--ink);flex:1;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.fitem button{appearance:none;border:0;background:transparent;cursor:pointer;
+  color:var(--ink3);font-size:17px;line-height:1;padding:2px 4px}
+.fitem button:hover{color:#C62828}
+
+.gonder{appearance:none;border:0;cursor:pointer;background:var(--yesil);color:#fff;
+  font:700 16.5px/1.2 "Source Sans 3",sans-serif;padding:16px 24px;border-radius:11px;
+  transition:opacity .15s,transform .1s}
+.gonder:hover{opacity:.92}
+.gonder:active{transform:translateY(1px)}
+.gonder[disabled]{opacity:.55;cursor:progress}
+.gonder.ikincil{background:transparent;color:var(--yesil);border:1px solid var(--yesil)}
+
+.basarili{text-align:center;padding:48px 20px;background:var(--yesil-bg);
+  border:1px solid var(--yesil-line);border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;gap:10px}
+.tik{width:58px;height:58px;border-radius:50%;background:var(--yesil);color:#fff;
+  display:grid;place-items:center;font-size:30px;margin-bottom:6px}
+.basarili h3{font:700 23px/1.2 Bitter,Georgia,serif;color:var(--yesil);margin:0}
+.basarili p{color:var(--ink2);margin:0 0 12px}
+
+@media (max-width:620px){
+  .fgrid{grid-template-columns:1fr}
+  .chips{gap:7px}
+  .chip span{padding:10px 14px;font-size:15px}
+}
+
 @media print{
   .toggles,.arc{display:none}
   .mod-body{display:block!important}
@@ -299,12 +390,16 @@ tbody tr:nth-child(even){background:var(--m-bg)}
     <h1>Ekim Müfredatı</h1>
     <p class="lede">Dört hafta, üç modül, iki kademe. Her hafta bir ders, bir atölye
       ve bir oyunla işlenir. Haftayı ve kademeyi seçin, modüle tıklayarak açın.</p>
-    <div class="toggles">
-      <div class="seg" role="group" aria-label="Kademe">
+    <div class="toggles" id="anaSecim">
+      <div class="seg" role="group" aria-label="Görünüm">
+        <button type="button" data-gorunum="mufredat" aria-pressed="true">Müfredat</button>
+        <button type="button" data-gorunum="rapor" aria-pressed="false">Ders Raporu</button>
+      </div>
+      <div class="seg" data-mufredat role="group" aria-label="Kademe">
         <button type="button" data-kademe="ilkokul" aria-pressed="true">İlkokul</button>
         <button type="button" data-kademe="ortaokul" aria-pressed="false">Ortaokul</button>
       </div>
-      <div class="seg" role="group" aria-label="Görünüm">
+      <div class="seg" data-mufredat role="group" aria-label="Görünüm">
         <button type="button" id="expandAll" aria-pressed="false">Hepsini aç</button>
       </div>
     </div>
@@ -397,6 +492,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <div class="note warn"><p><strong>⚠️ Öğretmene not:</strong> Fiziksel olarak zorlanan öğrenci varsa görevler ona göre kolaylaştırılır. Amaç en hızlıyı bulmak değil, <strong>kimsenin vazgeçmediği</strong> bir yarış yaşatmaktır.</p></div>
 <div class="note advice"><p class="note-t">✨ Liderimizden Bir Nasihat:</p><p><em>Evlatlarım, bugün gördünüz: birinci gelen her zaman en hızlı koşan değildi. Bazen en çok düşüp en çok kalkan kazandı. Hayat da böyledir. Sizden istenen hiç düşmemeniz değil — düştüğünüz yerden kalkmanızdır. Ayağı tökezleyen utanmasın; asıl utanılacak olan, yerde oturup kalmaktır.</em></p></div></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="İlkokul"
+        data-rapor-hafta="1. Hafta — OKU">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="2" hidden>
       <header class="wk-head">
@@ -484,6 +582,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <ol><li>Öğretmen sorar:<ul><li><em>"Halıyı çevirirken en çok ne işe yaradı — bağırmak mı, dinlemek mi?"</em></li><li><em>"İçinizden biri 'ben yapmıyorum' deseydi ne olurdu?"</em></li><li><em>"Peki sınıfımız da böyle bir halı değil mi?"</em></li></ul></li><li>Öğretmen hadisi hatırlatır: <em>"Müminler bir bedenin organları gibidir; biri incindiğinde diğerleri de acı duyar."</em></li></ol>
 <div class="note advice"><p class="note-t">✨ Liderimizden Bir Nasihat:</p><p><em>Evlatlarım, bugün öğrendiniz ki bazı işler tek başına yapılmaz. Bir elin nesi var, iki elin sesi var derler. Ama ben size şunu söyleyeyim: iki el ancak birbirini tutarsa ses çıkarır — biri diğerini iterse ortada ses değil, kavga olur.</em></p><p><em>Sınıfınız o sihirli halı gibidir. Biriniz ayağını yere basarsa hepiniz baştan başlarsınız. Onun için birbirinizi tutun, birbirinizi bekleyin.</em></p></div></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="İlkokul"
+        data-rapor-hafta="2. Hafta — EDEP">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="3" hidden>
       <header class="wk-head">
@@ -584,6 +685,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <div class="note warn"><p><strong>⚠️ Öğretmene not:</strong> Sınıfta görünür bir farklılığı olan (gözlük, işitme cihazı, kilo, boy, cilt lekesi vb.) öğrenci varsa <strong>kesinlikle ona bakılmaz, ona atıf yapılmaz.</strong> Konuşma tamamen film karakterleri üzerinden yürütülür. Aksi hâlde filmin faydası zarara döner.</p></div>
 <div class="note advice"><p class="note-t">✨ Liderimizden Bir Nasihat:</p><p><em>Evlatlarım, bugün bir çocuğun hikâyesini izlediniz. Ama şunu bilin: Bu film bir masal değil. Sizin okulunuzda da bir Auggie vardır. Belki yüzü farklıdır, belki değil — belki sadece yalnızdır.</em></p><p><em>Filmde bir cümle geçti: "Haklı olmakla nazik olmak arasında seçim yapman gerekirse, nazik olanı seç." Bu cümleyi bir kenara yazın. Çünkü hayat size bu seçimi çok defa yaptıracak.</em></p><p><em>Ve unutmayın: Auggie'yi kurtaran kahramanlar dövüşen çocuklar değildi. Yanına oturan Summer'dı. Kahramanlık bazen sadece bir sandalyeyi çekip oturmaktır.</em></p></div></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="İlkokul"
+        data-rapor-hafta="3. Hafta — FARKINDALIK">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="4" hidden>
       <header class="wk-head">
@@ -686,6 +790,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <ol><li><strong>Kapanış.</strong> Puanlar toplanır, kazanan takım alkışlanır. Öğretmen şunu ekler: <em>"Bugün en çok puanı kim aldı önemli değil. Asıl kazanan, bu ay öğrendiğini yarın yaşayacak olandır."</em></li></ol>
 <div class="note advice"><p class="note-t">✨ Liderimizden Bir Nasihat:</p><p><em>Evlatlarım, bugün sorulara cevap verdiniz. Ama hayatta size sorulacak asıl sorular tahtada yazmaz. "Arkadaşın yalnız kalınca ne yaptın?" diye sorulur. "Annen yorgunken kalkıp yardım ettin mi?" diye sorulur.</em></p><p><em>Bilgi güzeldir ama bilgi tek başına yetmez. Bilen çoktur; yaşayan azdır. Siz azlardan olun.</em></p></div></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="İlkokul"
+        data-rapor-hafta="4. Hafta — İBADET">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="1" hidden>
       <header class="wk-head">
@@ -758,6 +865,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <p class="lbl"><strong>Kapanış:</strong></p>
 <p>Öğretmen sorar: <em>"İkinci turda süreniz neden düştü? Daha mı hızlı koştunuz, yoksa daha mı iyi planladınız?"</em> Cevaplar alınır. Ardından şu bağ kurulur: Hedef koymak yetmez, hedefe <strong>plan ve gayretle</strong> yürünür. Kazanan takım alkışlanır; ayrıca 3. istasyonda en çok deneyen öğrenci ayrıca takdir edilir.</p></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="Ortaokul"
+        data-rapor-hafta="1. Hafta — OKU">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="2" hidden>
       <header class="wk-head">
@@ -835,6 +945,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <p class="lbl"><strong>Kapanış:</strong></p>
 <p>Öğretmen hadisi hatırlatır: <em>"Müslüman, elinden ve dilinden Müslümanların selamette olduğu kimsedir."</em> Ardından tahtaya tek cümle yazılır ve sınıfça okunur: <strong>"Şaka, iki tarafı da güldürendir."</strong></p></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="Ortaokul"
+        data-rapor-hafta="2. Hafta — EDEP">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="3" hidden>
       <header class="wk-head">
@@ -913,6 +1026,9 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <ul><li><em>"Gözün bağlıyken en çok neye ihtiyaç duydun?"</em></li><li><em>"Rehberin konuşamayınca ne değişti?"</em></li><li><em>"Anlatmak isteyip anlatamamak nasıl bir duyguydu?"</em></li></ul>
 <p>Ardından şu bağ kurulur: Bu oyunda birkaç dakika yaşadığımız zorluğu, bazı kardeşlerimiz bir ömür yaşıyor — ve onlar bu zorlukla yaşamayı bizden çok daha iyi başarıyor. Geziye gidilecekse rehberlere karşı tutum burada hatırlatılır.</p></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="Ortaokul"
+        data-rapor-hafta="3. Hafta — FARKINDALIK">Bu dersi yaptım — rapor ver →</button></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="4" hidden>
       <header class="wk-head">
@@ -992,7 +1108,93 @@ tbody tr:nth-child(even){background:var(--m-bg)}
 <p class="lbl"><strong>Kapanış:</strong></p>
 <p>Puanlar toplanır, kazanan takım alkışlanır. Öğretmen son turdaki cevapları yüksek sesle okur ve şunu söyler: <em>"Bir kavramı anlatabilmek onu bildiğinizi gösterir. Ama onu yaşayabilmek, öğrendiğinizi gösterir. Bu ay boyunca konuştuğumuz her şeyin sınavı, kâğıtta değil koridorda."</em></p></div>
       </article>
+      <div class="wk-rapor"><button type="button"
+        data-rapor-kademe="Ortaokul"
+        data-rapor-hafta="4. Hafta — İBADET">Bu dersi yaptım — rapor ver →</button></div>
     </section></main>
+
+    <section id="rapor" hidden>
+      <header class="wk-head">
+        <span class="wk-no">Ders raporu</span>
+        <h2>Dersi Değerlendir</h2>
+        <p>Dersinizi tamamladıktan sonra doldurun. Yaklaşık iki dakika sürer.</p>
+      </header>
+
+      <form id="raporForm" novalidate>
+        <div class="fgrid">
+          <label class="f"><span>Ad Soyad <b>*</b></span>
+            <input name="ad" autocomplete="name" required></label>
+          <label class="f"><span>İlçe <b>*</b></span>
+            <select name="ilce" required><option value="">Seçiniz…</option><option>Adalar</option><option>Arnavutköy</option><option>Ataşehir</option><option>Avcılar</option><option>Bağcılar</option><option>Bahçelievler</option><option>Bakırköy</option><option>Başakşehir</option><option>Bayrampaşa</option><option>Beşiktaş</option><option>Beykoz</option><option>Beylikdüzü</option><option>Beyoğlu</option><option>Büyükçekmece</option><option>Çatalca</option><option>Çekmeköy</option><option>Esenler</option><option>Esenyurt</option><option>Eyüpsultan</option><option>Fatih</option><option>Gaziosmanpaşa</option><option>Güngören</option><option>Kadıköy</option><option>Kâğıthane</option><option>Kartal</option><option>Küçükçekmece</option><option>Maltepe</option><option>Pendik</option><option>Sancaktepe</option><option>Sarıyer</option><option>Silivri</option><option>Sultanbeyli</option><option>Sultangazi</option><option>Şile</option><option>Şişli</option><option>Tuzla</option><option>Ümraniye</option><option>Üsküdar</option><option>Zeytinburnu</option></select></label>
+        </div>
+
+        <div class="fgrid">
+          <label class="f"><span>Ders tarihi <b>*</b></span>
+            <input type="date" name="tarih" required></label>
+          <label class="f"><span>Katılan öğrenci sayısı <b>*</b></span>
+            <input type="number" name="ogrenci" min="1" max="500" inputmode="numeric" required></label>
+        </div>
+
+        <fieldset class="fs">
+          <legend>Kademe <b>*</b></legend>
+          <div class="chips"><label class="chip"><input type="radio" name="kademe" value="İlkokul" required><span>İlkokul</span></label><label class="chip"><input type="radio" name="kademe" value="Ortaokul"><span>Ortaokul</span></label></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>Hafta <b>*</b></legend>
+          <div class="chips"><label class="chip"><input type="radio" name="hafta" value="1. Hafta — OKU" required><span>1. Hafta — OKU</span></label><label class="chip"><input type="radio" name="hafta" value="2. Hafta — EDEP"><span>2. Hafta — EDEP</span></label><label class="chip"><input type="radio" name="hafta" value="3. Hafta — FARKINDALIK"><span>3. Hafta — FARKINDALIK</span></label><label class="chip"><input type="radio" name="hafta" value="4. Hafta — İBADET"><span>4. Hafta — İBADET</span></label></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>Modüller nasıl geçti? <b>*</b></legend>
+          <p class="hint">1 = Hiç verimli değildi · 5 = Çok verimliydi.
+             Uygulayamadığınız modül varsa son seçeneği işaretleyin.</p>
+          <div class="mrate mod-yesil"><span class="mrate-t">🟢 Yeşil Modül <em>· Ders</em></span><div class="chips"><label class="chip"><input type="radio" name="yesil" value="1" required><span>1</span></label><label class="chip"><input type="radio" name="yesil" value="2"><span>2</span></label><label class="chip"><input type="radio" name="yesil" value="3"><span>3</span></label><label class="chip"><input type="radio" name="yesil" value="4"><span>4</span></label><label class="chip"><input type="radio" name="yesil" value="5"><span>5</span></label><label class="chip"><input type="radio" name="yesil" value="Uygulayamadım"><span>Uygulayamadım</span></label></div></div><div class="mrate mod-turuncu"><span class="mrate-t">🟠 Turuncu Modül <em>· Atölye</em></span><div class="chips"><label class="chip"><input type="radio" name="turuncu" value="1" required><span>1</span></label><label class="chip"><input type="radio" name="turuncu" value="2"><span>2</span></label><label class="chip"><input type="radio" name="turuncu" value="3"><span>3</span></label><label class="chip"><input type="radio" name="turuncu" value="4"><span>4</span></label><label class="chip"><input type="radio" name="turuncu" value="5"><span>5</span></label><label class="chip"><input type="radio" name="turuncu" value="Uygulayamadım"><span>Uygulayamadım</span></label></div></div><div class="mrate mod-mavi"><span class="mrate-t">🔵 Mavi Modül <em>· Oyun</em></span><div class="chips"><label class="chip"><input type="radio" name="mavi" value="1" required><span>1</span></label><label class="chip"><input type="radio" name="mavi" value="2"><span>2</span></label><label class="chip"><input type="radio" name="mavi" value="3"><span>3</span></label><label class="chip"><input type="radio" name="mavi" value="4"><span>4</span></label><label class="chip"><input type="radio" name="mavi" value="5"><span>5</span></label><label class="chip"><input type="radio" name="mavi" value="Uygulayamadım"><span>Uygulayamadım</span></label></div></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend>Ders genel olarak ne kadar verimli geçti? <b>*</b></legend>
+          <div class="chips"><label class="chip"><input type="radio" name="genel" value="1" required><span>1</span></label><label class="chip"><input type="radio" name="genel" value="2"><span>2</span></label><label class="chip"><input type="radio" name="genel" value="3"><span>3</span></label><label class="chip"><input type="radio" name="genel" value="4"><span>4</span></label><label class="chip"><input type="radio" name="genel" value="5"><span>5</span></label></div>
+        </fieldset>
+
+        <label class="f"><span>İstek, öneri ve şikâyetleriniz</span>
+          <textarea name="aciklama" rows="5"
+            placeholder="Neyin işe yaradığı, nerede zorlandığınız, eklenmesini istedikleriniz…"></textarea></label>
+
+        <fieldset class="fs">
+          <legend>Fotoğraf ve video</legend>
+
+          <p class="hint">Fotoğraflar yüklenmeden önce otomatik küçültülür,
+             telefondan göndermek saniyeler sürer. <b>En fazla 6 fotoğraf.</b></p>
+          <label class="fbtn">📷 Fotoğraf seç
+            <input type="file" id="fotoInput" accept="image/*" multiple hidden></label>
+          <div id="fotoListe" class="flist"></div>
+
+          <div class="note warn" style="margin-top:18px">
+            <p><b>📹 Video: en fazla 1 adet, 25 MB.</b> Bu kabaca 30–40 saniyelik bir çekimdir.
+               Daha uzunsa videoyu kendi Drive'ınıza yükleyip bağlantısını yukarıdaki not
+               alanına yazın.</p>
+            <p><b>Lütfen telefonu dik tutarak, dikey çekin.</b> Yatay çekilen videolar
+               sosyal medyada kullanılamıyor.</p>
+          </div>
+          <label class="fbtn">🎬 Video seç
+            <input type="file" id="videoInput" accept="video/*" hidden></label>
+          <div id="videoListe" class="flist"></div>
+        </fieldset>
+
+        <div id="hataKutusu" class="note warn" hidden></div>
+
+        <button type="submit" id="gonderBtn" class="gonder">Raporu Gönder</button>
+        <p class="hint" style="text-align:center">Gönderdiğinizde bilgiler doğrudan ENP ekibine ulaşır.</p>
+      </form>
+
+      <div id="basarili" class="basarili" hidden>
+        <div class="tik">✓</div>
+        <h3>Raporunuz alındı</h3>
+        <p>Emeğinize sağlık. Katkınız için teşekkür ederiz.</p>
+        <button type="button" id="yeniRapor" class="gonder ikincil">Yeni rapor gönder</button>
+      </div>
+    </section>
 
   <section class="foot">
     <h3>Uygulamadan önce</h3>
@@ -1058,8 +1260,220 @@ tbody tr:nth-child(even){background:var(--m-bg)}
       h.nextElementSibling.hidden = open;
     });
   });
+  /* --- görünüm geçişi: müfredat / rapor --- */
+  var gorunum='mufredat';
+  var gorunumBtns=document.querySelectorAll('[data-gorunum]');
+  var raporBolum=document.getElementById('rapor');
+  var arcNav=document.querySelector('.arc');
+  var mufredatSecimleri=document.querySelectorAll('[data-mufredat]');
+  function gorunumUygula(){
+    var m=(gorunum==='mufredat');
+    arcNav.hidden=!m;
+    raporBolum.hidden=m;
+    mufredatSecimleri.forEach(function(el){ el.hidden=!m; });
+    gorunumBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.gorunum===gorunum?'true':'false');
+    });
+    if(m){ render(); } else { panels.forEach(function(p){ p.hidden=true; }); }
+  }
+  gorunumBtns.forEach(function(b){
+    b.addEventListener('click', function(){ gorunum=b.dataset.gorunum; gorunumUygula(); });
+  });
+  document.querySelectorAll('[data-rapor-kademe]').forEach(function(b){
+    b.addEventListener('click', function(){
+      gorunum='rapor'; gorunumUygula();
+      if(window.raporuAc) window.raporuAc(b.dataset.raporKademe, b.dataset.raporHafta);
+      raporBolum.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
   render();
+  gorunumUygula();
 })();
+
+/* ---------------- ders raporu formu ---------------- */
+(function(){
+  var URL_ALICI = "https://script.google.com/macros/s/AKfycbwTYtQQlcxFN0OzitRtcl0iMQqV4W06OtTYjQ04KMaU7Ln9vVliN0_c5AOIV2q1HJ4a/exec";
+  var form=document.getElementById('raporForm');
+  if(!form) return;
+  var fotoInput=document.getElementById('fotoInput');
+  var videoInput=document.getElementById('videoInput');
+  var fotoListe=document.getElementById('fotoListe');
+  var videoListe=document.getElementById('videoListe');
+  var hataKutusu=document.getElementById('hataKutusu');
+  var gonderBtn=document.getElementById('gonderBtn');
+  var basarili=document.getElementById('basarili');
+  var fotograflar=[], video=null;
+  var MAX_FOTO=6, MAX_VIDEO=25*1024*1024;
+
+  // bugünün tarihini varsayılan yap
+  var t=new Date(), iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  form.tarih.value=iso; form.tarih.max=iso;
+
+  function boyut(b){ return b<1048576 ? Math.round(b/1024)+' KB' : (b/1048576).toFixed(1)+' MB'; }
+
+  function hata(mesaj){
+    hataKutusu.innerHTML='<p>'+mesaj+'</p>';
+    hataKutusu.hidden=false;
+    hataKutusu.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function hatayiTemizle(){ hataKutusu.hidden=true; }
+
+  /* fotoğrafı tarayıcıda küçült */
+  function kucult(dosya){
+    return new Promise(function(coz,red){
+      var okuyucu=new FileReader();
+      okuyucu.onerror=function(){ red(new Error('Fotoğraf okunamadı')); };
+      okuyucu.onload=function(){
+        var img=new Image();
+        img.onerror=function(){ red(new Error('Fotoğraf açılamadı')); };
+        img.onload=function(){
+          var enBuyuk=1600, o=Math.min(1, enBuyuk/Math.max(img.width,img.height));
+          var c=document.createElement('canvas');
+          c.width=Math.round(img.width*o); c.height=Math.round(img.height*o);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          var veri=c.toDataURL('image/jpeg',0.82);
+          coz({ad:dosya.name.replace(/\.[^.]+$/,'')+'.jpg', tur:'image/jpeg',
+               icerik:veri.split(',')[1], boyut:Math.round(veri.length*0.75)});
+        };
+        img.src=okuyucu.result;
+      };
+      okuyucu.readAsDataURL(dosya);
+    });
+  }
+
+  function base64(dosya){
+    return new Promise(function(coz,red){
+      var r=new FileReader();
+      r.onerror=function(){ red(new Error('Dosya okunamadı')); };
+      r.onload=function(){ coz({ad:dosya.name, tur:dosya.type||'application/octet-stream',
+                                icerik:String(r.result).split(',')[1], boyut:dosya.size}); };
+      r.readAsDataURL(dosya);
+    });
+  }
+
+  function listeCiz(){
+    fotoListe.innerHTML='';
+    fotograflar.forEach(function(f,i){
+      var d=document.createElement('div'); d.className='fitem';
+      d.innerHTML='<span>📷</span><b></b><span>'+boyut(f.boyut)+'</span>';
+      d.querySelector('b').textContent=f.ad;
+      var x=document.createElement('button'); x.type='button'; x.textContent='×';
+      x.setAttribute('aria-label','Kaldır');
+      x.onclick=function(){ fotograflar.splice(i,1); listeCiz(); };
+      d.appendChild(x); fotoListe.appendChild(d);
+    });
+    videoListe.innerHTML='';
+    if(video){
+      var d=document.createElement('div'); d.className='fitem';
+      d.innerHTML='<span>🎬</span><b></b><span>'+boyut(video.boyut)+'</span>';
+      d.querySelector('b').textContent=video.ad;
+      var x=document.createElement('button'); x.type='button'; x.textContent='×';
+      x.setAttribute('aria-label','Kaldır');
+      x.onclick=function(){ video=null; videoInput.value=''; listeCiz(); };
+      d.appendChild(x); videoListe.appendChild(d);
+    }
+  }
+
+  fotoInput.addEventListener('change', async function(){
+    hatayiTemizle();
+    var secilen=Array.from(fotoInput.files||[]);
+    if(fotograflar.length+secilen.length>MAX_FOTO){
+      hata('En fazla '+MAX_FOTO+' fotoğraf ekleyebilirsiniz. Şu an '+fotograflar.length+' tane var.');
+      fotoInput.value=''; return;
+    }
+    for(var i=0;i<secilen.length;i++){
+      try{ fotograflar.push(await kucult(secilen[i])); }
+      catch(e){ hata(secilen[i].name+' eklenemedi: '+e.message); }
+    }
+    fotoInput.value=''; listeCiz();
+  });
+
+  videoInput.addEventListener('change', async function(){
+    hatayiTemizle();
+    var d=(videoInput.files||[])[0];
+    if(!d) return;
+    if(d.size>MAX_VIDEO){
+      hata('Video çok büyük: '+boyut(d.size)+'. Sınır 25 MB. Daha kısa bir bölüm çekin ya da '
+          +'videoyu kendi Drive\'ınıza yükleyip bağlantısını not alanına yazın.');
+      videoInput.value=''; return;
+    }
+    try{ video=await base64(d); }
+    catch(e){ hata('Video eklenemedi: '+e.message); }
+    listeCiz();
+  });
+
+  function secili(ad){
+    var e=form.querySelector('input[name="'+ad+'"]:checked');
+    return e?e.value:'';
+  }
+
+  form.addEventListener('submit', async function(olay){
+    olay.preventDefault();
+    hatayiTemizle();
+
+    var veri={
+      ad:form.ad.value.trim(), ilce:form.ilce.value, kademe:secili('kademe'),
+      hafta:secili('hafta'), tarih:form.tarih.value, ogrenci:form.ogrenci.value,
+      yesil:secili('yesil'), turuncu:secili('turuncu'), mavi:secili('mavi'),
+      genel:secili('genel'), aciklama:form.aciklama.value.trim(),
+      fotograflar:fotograflar.map(function(f){return {ad:f.ad,tur:f.tur,icerik:f.icerik};}),
+      video:video?{ad:video.ad,tur:video.tur,icerik:video.icerik}:null
+    };
+
+    var eksikler=[];
+    if(!veri.ad) eksikler.push('Ad Soyad');
+    if(!veri.ilce) eksikler.push('İlçe');
+    if(!veri.kademe) eksikler.push('Kademe');
+    if(!veri.hafta) eksikler.push('Hafta');
+    if(!veri.tarih) eksikler.push('Ders tarihi');
+    if(!veri.ogrenci || Number(veri.ogrenci)<1) eksikler.push('Katılan öğrenci sayısı');
+    if(!veri.yesil) eksikler.push('Yeşil modül değerlendirmesi');
+    if(!veri.turuncu) eksikler.push('Turuncu modül değerlendirmesi');
+    if(!veri.mavi) eksikler.push('Mavi modül değerlendirmesi');
+    if(!veri.genel) eksikler.push('Genel verimlilik');
+    if(eksikler.length){
+      hata('<b>Şunları doldurmanız gerekiyor:</b><br>'+eksikler.join(' · '));
+      return;
+    }
+
+    gonderBtn.disabled=true; gonderBtn.textContent='Gönderiliyor…';
+    try{
+      var yanit=await fetch(URL_ALICI,{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:JSON.stringify(veri)
+      });
+      var metin=await yanit.text();
+      var sonuc={}; try{ sonuc=JSON.parse(metin); }catch(e){}
+      if(sonuc.ok){
+        form.hidden=true; basarili.hidden=false;
+        basarili.scrollIntoView({behavior:'smooth',block:'center'});
+      }else{
+        hata('Rapor gönderilemedi. '+(sonuc.hata?('Sunucu yanıtı: '+sonuc.hata):'Lütfen tekrar deneyin.'));
+      }
+    }catch(e){
+      hata('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin. '
+          +'Sorun sürerse fotoğraf/videoyu çıkarıp yeniden gönderin.');
+    }finally{
+      gonderBtn.disabled=false; gonderBtn.textContent='Raporu Gönder';
+    }
+  });
+
+  document.getElementById('yeniRapor').addEventListener('click', function(){
+    form.reset(); form.tarih.value=iso;
+    fotograflar=[]; video=null; listeCiz();
+    form.hidden=false; basarili.hidden=true;
+    document.getElementById('rapor').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* dışarıdan çağrılır: haftadan gelen "rapor ver" düğmesi */
+  window.raporuAc=function(kademe,hafta){
+    if(kademe){ var k=form.querySelector('input[name="kademe"][value="'+kademe+'"]'); if(k) k.checked=true; }
+    if(hafta){ var h=form.querySelector('input[name="hafta"][value="'+hafta+'"]'); if(h) h.checked=true; }
+  };
+})();
+
 </script>
 
 </body>
