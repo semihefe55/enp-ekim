@@ -422,6 +422,23 @@
 
 
 
+
+.on-secim{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.on-uyari{margin-bottom:24px}
+.on-k{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mavi);
+  border-radius:0 12px 12px 0;padding:17px 20px;margin-bottom:12px}
+.on-liste[data-tur="gezi"] .on-k{border-left-color:var(--turuncu)}
+.on-ust{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+.on-k h3{font:600 19px/1.25 Bitter,Georgia,serif;color:var(--ink);margin:0;text-wrap:balance}
+.on-yas{flex:none;font:600 11px/1 "Source Sans 3",sans-serif;letter-spacing:.06em;
+  background:var(--mavi-bg);color:var(--mavi);padding:5px 9px;border-radius:5px}
+.on-alt{margin:5px 0 0;font-size:13.5px;color:var(--ink3)}
+.on-tema{margin:9px 0 0;font:600 11.5px/1 "Source Sans 3",sans-serif;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mavi)}
+.on-liste[data-tur="gezi"] .on-tema{color:var(--turuncu)}
+.on-a{margin:10px 0 0;font-size:14.5px;color:var(--ink2);max-width:66ch}
+@media (max-width:620px){ .on-k{padding:15px 16px} }
+
 </style>
 </head>
 <body>
@@ -707,7 +724,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     <div class="toggles" id="anaSecim">
       <div class="seg" role="group" aria-label="Görünüm">
         <button type="button" data-gorunum="mufredat" aria-pressed="true">Müfredat</button><button type="button" data-gorunum="malzeme" aria-pressed="false">Malzeme</button>
-        <button type="button" data-gorunum="rapor" aria-pressed="false">Ders Raporu</button><button type="button" data-gorunum="egitim" aria-pressed="false">Lider Eğitimi</button><button type="button" data-gorunum="hakkinda" aria-pressed="false">Hakkımızda</button>
+        <button type="button" data-gorunum="rapor" aria-pressed="false">Ders Raporu</button><button type="button" data-gorunum="egitim" aria-pressed="false">Lider Eğitimi</button><button type="button" data-gorunum="oneriler" aria-pressed="false">Öneriler</button><button type="button" data-gorunum="hakkinda" aria-pressed="false">Hakkımızda</button>
       </div>
       <div class="seg" data-mufredat role="group" aria-label="Kademe">
         <button type="button" data-kademe="ilkokul" aria-pressed="true">İlkokul</button>
@@ -1916,6 +1933,40 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
          Belgelerdeki ayrıntılar için ilgili modülü açın.</p>
     </section>
 
+  
+    <section id="oneriler" hidden>
+      <header class="wk-head">
+        <span class="wk-no">Öneriler</span>
+        <h2>Film ve Gezi</h2>
+        <p>Müfredatın dışında, ders dışı zamanlarda ve ailelerle paylaşmak için.
+           Hepsi pedagojik değeri olan, yaşa uygun seçimlerdir.</p>
+      </header>
+
+      <div class="on-secim">
+        <div class="seg" role="group" aria-label="Kademe">
+          <button type="button" data-on-kademe="ilkokul" aria-pressed="true">İlkokul</button>
+          <button type="button" data-on-kademe="ortaokul" aria-pressed="false">Ortaokul</button>
+        </div>
+        <div class="seg" role="group" aria-label="Tür">
+          <button type="button" data-on-tur="film" aria-pressed="true">Film</button>
+          <button type="button" data-on-tur="gezi" aria-pressed="false">Gezilecek Yer</button>
+        </div>
+      </div>
+
+      <div class="note warn on-uyari">
+        <p><b>Öğretmen filmi önceden izlemelidir.</b> Yaş etiketleri genel bir rehberdir;
+           sınıfın hazır bulunuşluğunu en iyi siz bilirsiniz. Ağır sahne içeren filmlerde
+           sınıfı önceden hazırlayın ve izleme sonrası mutlaka konuşun.</p>
+        <p><b>Gezilerde önce arayın.</b> Ziyaret saatleri, ücretler ve okul grubu koşulları
+           sık değişir. Rezervasyon ve izin belgelerini önceden tamamlayın.</p>
+      </div>
+
+      <div class="on-liste" data-kademe="ilkokul" data-tur="film" hidden><article class="on-k"><div class="on-ust"><h3>Mucize</h3><span class="on-yas">7+</span></div><p class="on-alt">Wonder · 2017 · Stephen Chbosky</p><p class="on-tema">Farklılık · Zorbalık</p><p class="on-a">Yüzü farklı doğan Auggie'nin okula başlama hikâyesi. Müfredatın 3. haftasında zaten işleniyor; aileler evde de izleyebilir.</p></article><article class="on-k"><div class="on-ust"><h3>Zootropolis</h3><span class="on-yas">6+</span></div><p class="on-alt">2016 · Disney</p><p class="on-tema">Önyargı · Adalet</p><p class="on-a">Herkesin birbirini türüne göre yargıladığı bir şehirde önyargının nasıl kırıldığını anlatır. “Herkes Farklı, Herkes Değerli” dersinin animasyon karşılığı.</p></article><article class="on-k"><div class="on-ust"><h3>Kung Fu Panda</h3><span class="on-yas">6+</span></div><p class="on-alt">2008 · DreamWorks</p><p class="on-tema">Azim · Kendine güven</p><p class="on-a">Beceriksiz görünen bir pandanın çalışarak ustalaşması. 1. haftadaki azim ve gayret konusunu çocuk diliyle anlatır.</p></article><article class="on-k"><div class="on-ust"><h3>Ratatouille</h3><span class="on-yas">7+</span></div><p class="on-alt">2007 · Pixar</p><p class="on-tema">Emek · Yetenek</p><p class="on-a">Yeteneğin nereden çıkacağının belli olmadığını, emeğin her şeyi değiştirdiğini gösterir.</p></article><article class="on-k"><div class="on-ust"><h3>WALL·E</h3><span class="on-yas">6+</span></div><p class="on-alt">2008 · Pixar</p><p class="on-tema">İsraf · Çevre</p><p class="on-a">Neredeyse hiç konuşma yok; çöpe dönmüş bir dünya üzerinden israfı anlatır. Mavi modüldeki çevre etkinlikleriyle çok iyi gider.</p></article><article class="on-k"><div class="on-ust"><h3>Rafadan Tayfa</h3><span class="on-yas">6+</span></div><p class="on-alt">TRT · yerli animasyon</p><p class="on-tema">Mahalle · Arkadaşlık</p><p class="on-a">Mahalle kültürü, arkadaşlık ve komşuluk. Yerli olması ve çocukların zaten tanıması büyük avantaj; kısa bölümler ders arasında da izletilebilir.</p></article></div>
+      <div class="on-liste" data-kademe="ilkokul" data-tur="gezi" hidden><article class="on-k"><div class="on-ust"><h3>İslam Bilim ve Teknoloji Tarihi Müzesi</h3></div><p class="on-alt">Gülhane Parkı, Fatih</p><p class="on-tema">Bilim · Miras</p><p class="on-a">Müslüman âlimlerin geliştirdiği aletlerin çalışan kopyaları. Çocuk “bunu bizimkiler yapmış” diyerek çıkar. Programın ruhuna en yakın müze.</p></article><article class="on-k"><div class="on-ust"><h3>Rahmi M. Koç Müzesi</h3></div><p class="on-alt">Hasköy, Beyoğlu</p><p class="on-tema">Sanayi · Merak</p><p class="on-a">Gerçek trenler, denizaltı, uçaklar; çoğu dokunulabilir ve içine girilebilir. Küçük yaş için en eğlenceli müze.</p></article><article class="on-k"><div class="on-ust"><h3>Miniatürk</h3></div><p class="on-alt">Sütlüce, Beyoğlu</p><p class="on-tema">Tarih · Mimari</p><p class="on-a">Türkiye'nin eserleri küçültülmüş hâlde. Bir günde göremeyeceği yapıları çocuk tek seferde görür, harita duygusu kazanır.</p></article><article class="on-k"><div class="on-ust"><h3>Panorama 1453 Tarih Müzesi</h3></div><p class="on-alt">Topkapı, Zeytinburnu</p><p class="on-tema">Tarih</p><p class="on-a">Fethin 360 derece canlandırması. Kısa sürer, küçük yaşta bile ilgi çeker.</p></article><article class="on-k"><div class="on-ust"><h3>Emirgan Korusu</h3></div><p class="on-alt">Sarıyer</p><p class="on-tema">Doğa · Gözlem</p><p class="on-a">Ağaç, yaprak ve mevsim gözlemi için ideal. Mavi modüldeki doğa etkinlikleri burada yapılabilir; ücretsizdir.</p></article><article class="on-k"><div class="on-ust"><h3>Süleymaniye Külliyesi</h3></div><p class="on-alt">Fatih</p><p class="on-tema">Mimari · İbadet</p><p class="on-a">Cami, medrese, darüşşifa ve aşevinin bir arada olduğu külliye yapısı. 4. haftadaki cami ziyaretinin kapsamlı hâli.</p></article></div>
+      <div class="on-liste" data-kademe="ortaokul" data-tur="film" hidden><article class="on-k"><div class="on-ust"><h3>Mucize</h3><span class="on-yas">11+</span></div><p class="on-alt">Wonder · 2017 · Stephen Chbosky</p><p class="on-tema">Empati · Zorbalık</p><p class="on-a">İlkokulda duyguyla, ortaokulda “ben ne yapardım” sorusuyla izlenir. Sınıfta zorbalık konuşulacaksa en sağlam başlangıç.</p></article><article class="on-k"><div class="on-ust"><h3>Ayla</h3><span class="on-yas">12+</span></div><p class="on-alt">2017 · Can Ulkay</p><p class="on-tema">Merhamet · Fedakârlık</p><p class="on-a">Kore Savaşı'nda bir Türk askerinin sahipsiz bir çocuğu koruması. Merhametin dil, din, ırk tanımadığını gösterir. Duygusal yoğunluğu yüksektir.</p></article><article class="on-k"><div class="on-ust"><h3>Selam</h3><span class="on-yas">12+</span></div><p class="on-alt">2013 · Levent Demirkale</p><p class="on-tema">Hizmet · Gurbet</p><p class="on-a">Yurt dışına öğretmen olarak giden gençlerin hikâyesi. Karşılıksız hizmet ve sorumluluk duygusu üzerine iyi bir zemin kurar.</p></article><article class="on-k"><div class="on-ust"><h3>Hayat Güzeldir</h3><span class="on-yas">13+</span></div><p class="on-alt">La vita è bella · 1997 · Roberto Benigni</p><p class="on-tema">Umut · Baba sevgisi</p><p class="on-a">Savaşın ortasında bir babanın oğlunu koruma çabası. Ağır bir arka planı vardır; öğretmenin önceden izlemesi ve sınıfı hazırlaması gerekir.</p></article><article class="on-k"><div class="on-ust"><h3>Uçurtmayı Vurmasınlar</h3><span class="on-yas">12+</span></div><p class="on-alt">1989 · Tunç Başaran</p><p class="on-tema">Umut · Çocukluk hakkı</p><p class="on-a">Cezaevinde büyüyen bir çocuğun gözünden özgürlük ve umut. Türk sinemasının klasiği; hüzünlüdür, sonrasında mutlaka konuşulmalıdır.</p></article><article class="on-k"><div class="on-ust"><h3>Kelebeğin Rüyası</h3><span class="on-yas">13+</span></div><p class="on-alt">2013 · Yılmaz Erdoğan</p><p class="on-tema">Şiir · Azim · Dostluk</p><p class="on-a">Hastalığa rağmen şiir yazan iki genç şairin gerçek hikâyesi. Edebiyat sevgisi ve zorluğa rağmen üretmek üzerine.</p></article></div>
+      <div class="on-liste" data-kademe="ortaokul" data-tur="gezi" hidden><article class="on-k"><div class="on-ust"><h3>Turkcell Diyalog Müzesi</h3></div><p class="on-alt">Gayrettepe</p><p class="on-tema">Empati · Şükür</p><p class="on-a">Karanlıkta ve Sessizlikte Diyalog deneyimleri. Müfredatın 3. haftasında zaten var; okul grubu yaş sınırı 9.</p></article><article class="on-k"><div class="on-ust"><h3>İslam Bilim ve Teknoloji Tarihi Müzesi</h3></div><p class="on-alt">Gülhane Parkı, Fatih</p><p class="on-tema">Bilim · Miras</p><p class="on-a">Ortaokulda aletlerin nasıl çalıştığı ve hangi ihtiyaçtan doğduğu konuşulabilir. Fen dersiyle birlikte planlanırsa çok verimli olur.</p></article><article class="on-k"><div class="on-ust"><h3>Türk ve İslam Eserleri Müzesi</h3></div><p class="on-alt">Sultanahmet</p><p class="on-tema">Hat · Sanat</p><p class="on-a">Hat, tezhip, halı ve el yazmaları. Sanatın ibadetle nasıl birleştiğini gösterir.</p></article><article class="on-k"><div class="on-ust"><h3>Sakıp Sabancı Müzesi</h3></div><p class="on-alt">Emirgan, Sarıyer</p><p class="on-tema">Hat · Kitap sanatları</p><p class="on-a">Zengin hat koleksiyonu ve süreli sergiler. Bahçesi de gezi sonrası dinlenmeye uygundur.</p></article><article class="on-k"><div class="on-ust"><h3>Deniz Müzesi</h3></div><p class="on-alt">Beşiktaş</p><p class="on-tema">Tarih · Denizcilik</p><p class="on-a">Tarihî kadırgalar ve denizcilik tarihi. Beşiktaş sahili yürüyüşüyle birleştirilebilir.</p></article><article class="on-k"><div class="on-ust"><h3>Eyüpsultan ve Pierre Loti</h3></div><p class="on-alt">Eyüpsultan</p><p class="on-tema">Maneviyat · Şehir</p><p class="on-a">Cami ziyareti, teleferikle tepeye çıkış ve Haliç manzarası. Manevi atmosferi şehir gezisiyle birleştiren nadir güzergâhlardan.</p></article></div>
+    </section>
+
   <section class="foot">
     <h3>Uygulamadan önce</h3>
     <ul>
@@ -1996,6 +2047,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     if(hk) hk.hidden=(gorunum!=='hakkinda');
     var mz=document.getElementById('malzeme');
     if(mz) mz.hidden=(gorunum!=='malzeme');
+    var on=document.getElementById('oneriler');
+    if(on) on.hidden=(gorunum!=='oneriler');
     var ak=document.querySelector('.ara-kutu');
     if(ak) ak.hidden=!m;
     var bs=document.querySelector('.belge-serit');
@@ -2749,6 +2802,33 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   ['pointerdown','keydown','touchstart'].forEach(function(o){
     document.addEventListener(o,tetik,true);
   });
+})();
+</script>
+<script>
+/* ---- Öneriler: kademe + tür seçimi ---- */
+(function(){
+  var bolum=document.getElementById('oneriler');
+  if(!bolum) return;
+  var kademe='ilkokul', tur='film';
+  var listeler=bolum.querySelectorAll('.on-liste');
+  function ciz(){
+    listeler.forEach(function(l){
+      l.hidden=!(l.dataset.kademe===kademe && l.dataset.tur===tur);
+    });
+    bolum.querySelectorAll('[data-on-kademe]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.onKademe===kademe?'true':'false');
+    });
+    bolum.querySelectorAll('[data-on-tur]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.onTur===tur?'true':'false');
+    });
+  }
+  bolum.querySelectorAll('[data-on-kademe]').forEach(function(b){
+    b.addEventListener('click',function(){ kademe=b.dataset.onKademe; ciz(); });
+  });
+  bolum.querySelectorAll('[data-on-tur]').forEach(function(b){
+    b.addEventListener('click',function(){ tur=b.dataset.onTur; ciz(); });
+  });
+  ciz();
 })();
 </script>
 </body>
