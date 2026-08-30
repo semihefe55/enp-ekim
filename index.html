@@ -357,6 +357,19 @@
 .ara-yok p{margin:0;color:var(--ink2)}
 .ara-yok b{color:var(--ink)}
 
+
+.ses-d{appearance:none;cursor:pointer;background:var(--sunk);border:1px solid var(--line);
+  border-radius:9px;width:42px;height:42px;display:inline-grid;place-items:center;
+  color:var(--ink3);transition:color .15s,border-color .15s,background .15s;flex:none}
+.ses-d:hover{color:var(--ink2);border-color:var(--ink3)}
+.ses-d:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+.ses-d svg{width:19px;height:19px}
+.ses-d .ses-kapali{display:none}
+.ses-d[aria-pressed="false"]{color:var(--ink3);opacity:.75}
+.ses-d[aria-pressed="false"] .ses-acik{display:none}
+.ses-d[aria-pressed="false"] .ses-kapali{display:block}
+@media print{.ses-d{display:none}}
+
 </style>
 </head>
 <body>
@@ -648,6 +661,17 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         <button type="button" data-kademe="ilkokul" aria-pressed="true">İlkokul</button>
         <button type="button" data-kademe="ortaokul" aria-pressed="false">Ortaokul</button>
       </div>
+      
+        <button type="button" id="sesDugme" class="ses-d" aria-pressed="true"
+                aria-label="Tıklama sesi" title="Tıklama sesi">
+          <svg class="ses-acik" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="ses-kapali" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>
+        </button>
       <div class="seg" data-mufredat role="group" aria-label="Görünüm">
         <button type="button" id="expandAll" aria-pressed="false">Hepsini aç</button>
       </div>
@@ -2261,6 +2285,77 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   girdi.addEventListener('keydown',function(e){
     if(e.key==='Escape'){ girdi.value=''; ara(); girdi.blur(); }
   });
+})();
+</script>
+<script>
+/* ---- minimalist tıklama sesi (Web Audio, dosya yok) ---- */
+(function(){
+  var dugme=document.getElementById('sesDugme');
+  if(!dugme) return;
+
+  var ANAHTAR='enp-ses';
+  var acik=true;
+  try{ var k=localStorage.getItem(ANAHTAR); if(k==='kapali') acik=false; }catch(e){}
+
+  var ctx=null;
+  function baglam(){
+    if(ctx) return ctx;
+    try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; }
+    return ctx;
+  }
+
+  /* kısa, yumuşak bir tık: bantlı gürültü patlaması */
+  function tik(tiz){
+    if(!acik) return;
+    var c=baglam(); if(!c) return;
+    if(c.state==='suspended') c.resume();
+
+    var sure=0.035;
+    var n=Math.floor(c.sampleRate*sure);
+    var tampon=c.createBuffer(1,n,c.sampleRate);
+    var veri=tampon.getChannelData(0);
+    for(var i=0;i<n;i++){
+      var sonme=Math.pow(1-i/n,2.4);
+      veri[i]=(Math.random()*2-1)*sonme;
+    }
+    var kaynak=c.createBufferSource(); kaynak.buffer=tampon;
+
+    var suzgec=c.createBiquadFilter();
+    suzgec.type='bandpass';
+    suzgec.frequency.value=tiz?2100:1450;
+    suzgec.Q.value=1.0;
+
+    var kazanc=c.createGain();
+    kazanc.gain.setValueAtTime(0.45,c.currentTime);
+    kazanc.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+sure);
+
+    kaynak.connect(suzgec); suzgec.connect(kazanc); kazanc.connect(c.destination);
+    kaynak.start();
+  }
+
+  function yaz(){
+    dugme.setAttribute('aria-pressed', acik?'true':'false');
+    dugme.title = acik?'Tıklama sesi açık':'Tıklama sesi kapalı';
+    dugme.setAttribute('aria-label', dugme.title);
+  }
+  yaz();
+
+  dugme.addEventListener('click',function(){
+    acik=!acik;
+    try{ localStorage.setItem(ANAHTAR, acik?'acik':'kapali'); }catch(e){}
+    yaz();
+    if(acik) tik(true);   /* açarken bir kez duyulsun */
+  });
+
+  /* hangi tıklamalar ses çıkarsın */
+  var TIZ='[data-gorunum],.step,[data-kademe],[data-mz-kademe],[data-mz-hafta],#expandAll,.chip,.ara-s';
+  var PES='.mod-head,.wk-rapor button,.yazdir,.gonder,#araTemizle';
+
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#sesDugme')) return;
+    if(e.target.closest(TIZ)){ tik(true); return; }
+    if(e.target.closest(PES)){ tik(false); }
+  }, true);
 })();
 </script>
 </body>
