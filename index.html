@@ -358,17 +358,66 @@
 .ara-yok b{color:var(--ink)}
 
 
-.ses-d{appearance:none;cursor:pointer;background:var(--sunk);border:1px solid var(--line);
-  border-radius:9px;width:42px;height:42px;display:inline-grid;place-items:center;
-  color:var(--ink3);transition:color .15s,border-color .15s,background .15s;flex:none}
-.ses-d:hover{color:var(--ink2);border-color:var(--ink3)}
-.ses-d:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
-.ses-d svg{width:19px;height:19px}
-.ses-d .ses-kapali{display:none}
-.ses-d[aria-pressed="false"]{color:var(--ink3);opacity:.75}
-.ses-d[aria-pressed="false"] .ses-acik{display:none}
-.ses-d[aria-pressed="false"] .ses-kapali{display:block}
-@media print{.ses-d{display:none}}
+.ayar-sar{position:relative;flex:none}
+.ayar-d{appearance:none;cursor:pointer;background:var(--sunk);border:1px solid var(--line);
+  border-radius:9px;width:42px;height:42px;display:grid;place-items:center;
+  color:var(--ink3);transition:color .15s,border-color .15s}
+.ayar-d:hover,.ayar-d[aria-expanded="true"]{color:var(--ink2);border-color:var(--ink3)}
+.ayar-d:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+.ayar-d svg{width:19px;height:19px}
+
+.ayar-p{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:270px;
+  background:var(--surface);border:1px solid var(--line);border-radius:13px;
+  box-shadow:var(--shadow);padding:16px 17px}
+.ayar-bas{margin:0 0 13px;font:700 14px/1.2 Bitter,Georgia,serif;color:var(--ink)}
+.ayar-s{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 0;border-top:1px solid var(--line)}
+.ayar-s:first-of-type{border-top:0;padding-top:0}
+.ayar-s.dikey{flex-direction:column;align-items:stretch;gap:9px}
+.ayar-e{font:600 13.5px/1.3 "Source Sans 3",sans-serif;color:var(--ink2);
+  display:flex;justify-content:space-between;gap:8px}
+.ayar-e output{color:var(--yesil);font-variant-numeric:tabular-nums}
+.ayar-not{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:12.5px;line-height:1.5;color:var(--ink3)}
+
+.anahtar{appearance:none;cursor:pointer;width:44px;height:26px;border-radius:13px;
+  background:var(--line);border:0;padding:3px;flex:none;transition:background .18s}
+.anahtar span{display:block;width:20px;height:20px;border-radius:50%;background:#fff;
+  transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.anahtar[aria-checked="true"]{background:var(--yesil)}
+.anahtar[aria-checked="true"] span{transform:translateX(18px)}
+.anahtar:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+
+#sesSeviye{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;
+  background:var(--line);outline:none}
+#sesSeviye::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;
+  border-radius:50%;background:var(--yesil);cursor:pointer;border:3px solid var(--surface);
+  box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#sesSeviye::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+  background:var(--yesil);cursor:pointer;border:3px solid var(--surface)}
+#sesSeviye:focus-visible{outline:2px solid var(--yesil);outline-offset:3px}
+.ayar-s.dikey[data-pasif="1"]{opacity:.42;pointer-events:none}
+
+@media print{.ayar-sar{display:none}}
+@media (max-width:420px){ .ayar-p{width:240px} }
+
+
+.indir{appearance:none;cursor:pointer;text-decoration:none;
+  background:var(--surface);color:var(--ink2);border:1px solid var(--line);
+  border-radius:11px;padding:15px 24px;font:600 15.5px/1.2 "Source Sans 3",sans-serif;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:border-color .15s,color .15s,background .15s}
+.indir:hover{border-color:var(--mavi);color:var(--mavi);background:var(--mavi-bg)}
+.indir svg{width:18px;height:18px;flex:none}
+
+.belge-serit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;
+  background:var(--sunk);border-radius:11px;padding:12px 16px;margin:0 0 22px;
+  font-size:14px;color:var(--ink3)}
+.belge-serit b{color:var(--ink2);font-weight:600}
+.belge-serit a{color:var(--mavi);text-decoration:none;font-weight:600;
+  border-bottom:1px solid var(--mavi-line);padding-bottom:1px}
+.belge-serit a:hover{border-bottom-color:var(--mavi)}
+@media print{.indir,.belge-serit{display:none}}
 
 </style>
 </head>
@@ -662,16 +711,43 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         <button type="button" data-kademe="ortaokul" aria-pressed="false">Ortaokul</button>
       </div>
       
-        <button type="button" id="sesDugme" class="ses-d" aria-pressed="true"
-                aria-label="Tıklama sesi" title="Tıklama sesi">
-          <svg class="ses-acik" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-            <path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          <svg class="ses-kapali" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg>
-        </button>
+        <div class="ayar-sar">
+          <button type="button" id="ayarDugme" class="ayar-d" aria-expanded="false"
+                  aria-controls="ayarPanel" aria-label="Ayarlar" title="Ayarlar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06
+                       a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09
+                       A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83
+                       l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09
+                       A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83
+                       l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09
+                       a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83
+                       l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09
+                       a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <div id="ayarPanel" class="ayar-p" hidden>
+            <p class="ayar-bas">Ayarlar</p>
+
+            <div class="ayar-s">
+              <label class="ayar-e" for="sesAnahtar">Tıklama sesi</label>
+              <button type="button" id="sesAnahtar" class="anahtar" role="switch"
+                      aria-checked="true"><span></span></button>
+            </div>
+
+            <div class="ayar-s dikey" id="seviyeSatir">
+              <label class="ayar-e" for="sesSeviye">Ses seviyesi
+                <output id="seviyeYazi">%60</output></label>
+              <input type="range" id="sesSeviye" min="0" max="100" step="5" value="60"
+                     aria-label="Ses seviyesi">
+            </div>
+
+            <p class="ayar-not">Seviyeyi değiştirdikçe örnek ses duyarsınız.
+               Tercihleriniz bu tarayıcıda hatırlanır.</p>
+          </div>
+        </div>
       <div class="seg" data-mufredat role="group" aria-label="Görünüm">
         <button type="button" id="expandAll" aria-pressed="false">Hepsini aç</button>
       </div>
@@ -690,6 +766,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </div>
       <div id="araSonuc" hidden></div>
 
+  <div class="belge-serit"><b>Aylık müfredat tablosu:</b><a href="dosyalar/00-ILKOKUL-EKIM-MUFREDATI.docx" download>İlkokul (Word)</a><a href="dosyalar/00-ORTAOKUL-EKIM-MUFREDATI.docx" download>Ortaokul (Word)</a></div>
   <nav class="arc" aria-label="Haftalar"><button class="step" data-hafta="1"><span class="step-n">1</span><span class="step-t">OKU</span></button><button class="step" data-hafta="2"><span class="step-n">2</span><span class="step-t">EDEP</span></button><button class="step" data-hafta="3"><span class="step-n">3</span><span class="step-t">FARKINDALIK</span></button><button class="step" data-hafta="4"><span class="step-n">4</span><span class="step-t">İBADET</span></button></nav>
 
   <main id="panels">
@@ -805,7 +882,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ILKOKUL-EKIM-1-HAFTA-OKU.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="2" hidden>
       <div class="wk-banner">
@@ -932,7 +1009,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ILKOKUL-EKIM-2-HAFTA-EDEP.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="3" hidden>
       <div class="wk-banner">
@@ -1063,7 +1140,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ILKOKUL-EKIM-3-HAFTA-FARKINDALIK.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ilkokul" data-hafta="4" hidden>
       <div class="wk-banner">
@@ -1196,7 +1273,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="İlkokul"
-        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ILKOKUL-EKIM-4-HAFTA-IBADET.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="1" hidden>
       <div class="wk-banner">
@@ -1297,7 +1374,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="1. Hafta — OKU"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ORTAOKUL-EKIM-1-HAFTA-OKU.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="2" hidden>
       <div class="wk-banner">
@@ -1414,7 +1491,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="2. Hafta — EDEP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ORTAOKUL-EKIM-2-HAFTA-EDEP.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="3" hidden>
       <div class="wk-banner">
@@ -1523,7 +1600,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="3. Hafta — FARKINDALIK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ORTAOKUL-EKIM-3-HAFTA-FARKINDALIK.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section>
     <section class="wk" data-kademe="ortaokul" data-hafta="4" hidden>
       <div class="wk-banner">
@@ -1633,7 +1710,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       </article>
       <div class="wk-rapor"><button type="button"
         data-rapor-kademe="Ortaokul"
-        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button></div>
+        data-rapor-hafta="4. Hafta — İBADET"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>Bu dersi yaptım — rapor ver</button><button type="button" class="yazdir" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Bu haftayı yazdır</button><a class="indir" href="dosyalar/ORTAOKUL-EKIM-4-HAFTA-IBADET.docx" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Word olarak indir</a></div>
     </section></main>
 
     <section id="rapor" hidden>
@@ -1906,6 +1983,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     if(mz) mz.hidden=(gorunum!=='malzeme');
     var ak=document.querySelector('.ara-kutu');
     if(ak) ak.hidden=!m;
+    var bs=document.querySelector('.belge-serit');
+    if(bs) bs.hidden=!m;
     var as=document.getElementById('araSonuc');
     if(as && !m) as.hidden=true;
     mufredatSecimleri.forEach(function(el){ el.hidden=!m; });
@@ -2288,14 +2367,23 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 })();
 </script>
 <script>
-/* ---- minimalist tıklama sesi (Web Audio, dosya yok) ---- */
+/* ---- yumuşak arayüz sesi + ayarlar paneli ---- */
 (function(){
-  var dugme=document.getElementById('sesDugme');
-  if(!dugme) return;
+  var dugme=document.getElementById('ayarDugme');
+  var panel=document.getElementById('ayarPanel');
+  var anahtar=document.getElementById('sesAnahtar');
+  var kaydirak=document.getElementById('sesSeviye');
+  var yazi=document.getElementById('seviyeYazi');
+  var seviyeSatir=document.getElementById('seviyeSatir');
+  if(!dugme||!panel) return;
 
-  var ANAHTAR='enp-ses';
-  var acik=true;
-  try{ var k=localStorage.getItem(ANAHTAR); if(k==='kapali') acik=false; }catch(e){}
+  var A_SES='enp-ses', A_SEV='enp-ses-seviye';
+  var acik=true, seviye=60;
+  try{
+    if(localStorage.getItem(A_SES)==='kapali') acik=false;
+    var s=parseInt(localStorage.getItem(A_SEV),10);
+    if(!isNaN(s)&&s>=0&&s<=100) seviye=s;
+  }catch(e){}
 
   var ctx=null;
   function baglam(){
@@ -2304,57 +2392,87 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     return ctx;
   }
 
-  /* kısa, yumuşak bir tık: bantlı gürültü patlaması */
-  function tik(tiz){
-    if(!acik) return;
+  /* yumuşak ton: sinüs + hafif üst harmonik, yavaş sönüm */
+  function ton(frekans){
+    if(!acik || seviye===0) return;
     var c=baglam(); if(!c) return;
     if(c.state==='suspended') c.resume();
 
-    var sure=0.035;
-    var n=Math.floor(c.sampleRate*sure);
-    var tampon=c.createBuffer(1,n,c.sampleRate);
-    var veri=tampon.getChannelData(0);
-    for(var i=0;i<n;i++){
-      var sonme=Math.pow(1-i/n,2.4);
-      veri[i]=(Math.random()*2-1)*sonme;
-    }
-    var kaynak=c.createBufferSource(); kaynak.buffer=tampon;
+    var t=c.currentTime, sure=0.19;
+    var tepe=0.26*(seviye/100);
+    if(tepe<0.0005) return;
 
-    var suzgec=c.createBiquadFilter();
-    suzgec.type='bandpass';
-    suzgec.frequency.value=tiz?2100:1450;
-    suzgec.Q.value=1.0;
+    var o1=c.createOscillator(); o1.type='sine';
+    o1.frequency.setValueAtTime(frekans,t);
+    o1.frequency.exponentialRampToValueAtTime(frekans*0.965,t+sure);
 
-    var kazanc=c.createGain();
-    kazanc.gain.setValueAtTime(0.45,c.currentTime);
-    kazanc.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+sure);
+    var o2=c.createOscillator(); o2.type='sine';
+    o2.frequency.setValueAtTime(frekans*2.01,t);
+    var g2=c.createGain(); g2.gain.value=0.14;
 
-    kaynak.connect(suzgec); suzgec.connect(kazanc); kazanc.connect(c.destination);
-    kaynak.start();
+    var lp=c.createBiquadFilter();
+    lp.type='lowpass'; lp.frequency.value=2800; lp.Q.value=0.7;
+
+    var g=c.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(tepe,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+sure);
+
+    o1.connect(lp); o2.connect(g2); g2.connect(lp);
+    lp.connect(g); g.connect(c.destination);
+    o1.start(t); o2.start(t); o1.stop(t+sure); o2.stop(t+sure);
   }
 
-  function yaz(){
-    dugme.setAttribute('aria-pressed', acik?'true':'false');
-    dugme.title = acik?'Tıklama sesi açık':'Tıklama sesi kapalı';
-    dugme.setAttribute('aria-label', dugme.title);
-  }
-  yaz();
+  var SECIM=523.25;   /* C5 — seçme, gezinme */
+  var EYLEM=392.00;   /* G4 — açma, gönderme */
 
-  dugme.addEventListener('click',function(){
-    acik=!acik;
-    try{ localStorage.setItem(ANAHTAR, acik?'acik':'kapali'); }catch(e){}
-    yaz();
-    if(acik) tik(true);   /* açarken bir kez duyulsun */
+  function yansit(){
+    anahtar.setAttribute('aria-checked', acik?'true':'false');
+    kaydirak.value=seviye;
+    yazi.textContent='%'+seviye;
+    seviyeSatir.setAttribute('data-pasif', acik?'0':'1');
+  }
+  function kaydet(){
+    try{
+      localStorage.setItem(A_SES, acik?'acik':'kapali');
+      localStorage.setItem(A_SEV, String(seviye));
+    }catch(e){}
+  }
+  yansit();
+
+  /* panel aç/kapa */
+  function panelAc(ac){
+    panel.hidden=!ac;
+    dugme.setAttribute('aria-expanded', ac?'true':'false');
+  }
+  dugme.addEventListener('click',function(e){
+    e.stopPropagation();
+    panelAc(panel.hidden);
+  });
+  document.addEventListener('click',function(e){
+    if(!panel.hidden && !panel.contains(e.target) && e.target!==dugme) panelAc(false);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && !panel.hidden){ panelAc(false); dugme.focus(); }
   });
 
-  /* hangi tıklamalar ses çıkarsın */
-  var TIZ='[data-gorunum],.step,[data-kademe],[data-mz-kademe],[data-mz-hafta],#expandAll,.chip,.ara-s';
-  var PES='.mod-head,.wk-rapor button,.yazdir,.gonder,#araTemizle';
+  anahtar.addEventListener('click',function(){
+    acik=!acik; yansit(); kaydet();
+    if(acik) ton(SECIM);
+  });
+  kaydirak.addEventListener('input',function(){
+    seviye=+kaydirak.value; yansit(); kaydet();
+    ton(SECIM);   /* seviyeyi duyarak ayarla */
+  });
 
+  /* tıklamalara ses bağla */
+  var SEC='[data-gorunum],.step,[data-kademe],[data-mz-kademe],[data-mz-hafta],'
+         +'#expandAll,.chip,.ara-s';
+  var EYL='.mod-head,.wk-rapor button,.yazdir,.gonder,#araTemizle';
   document.addEventListener('click',function(e){
-    if(e.target.closest('#sesDugme')) return;
-    if(e.target.closest(TIZ)){ tik(true); return; }
-    if(e.target.closest(PES)){ tik(false); }
+    if(e.target.closest('.ayar-sar')) return;
+    if(e.target.closest(SEC)){ ton(SECIM); return; }
+    if(e.target.closest(EYL)){ ton(EYLEM); }
   }, true);
 })();
 </script>
