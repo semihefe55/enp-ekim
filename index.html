@@ -388,14 +388,14 @@
 .anahtar[aria-checked="true"] span{transform:translateX(18px)}
 .anahtar:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
 
-#sesSeviye{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;
+#sesSeviye,#ambSeviye{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;
   background:var(--line);outline:none}
-#sesSeviye::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;
+#sesSeviye::-webkit-slider-thumb,#ambSeviye::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;
   border-radius:50%;background:var(--yesil);cursor:pointer;border:3px solid var(--surface);
   box-shadow:0 1px 4px rgba(0,0,0,.25)}
-#sesSeviye::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+#sesSeviye::-moz-range-thumb,#ambSeviye::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
   background:var(--yesil);cursor:pointer;border:3px solid var(--surface)}
-#sesSeviye:focus-visible{outline:2px solid var(--yesil);outline-offset:3px}
+#sesSeviye:focus-visible,#ambSeviye:focus-visible{outline:2px solid var(--yesil);outline-offset:3px}
 .ayar-s.dikey[data-pasif="1"]{opacity:.42;pointer-events:none}
 
 @media print{.ayar-sar{display:none}}
@@ -418,6 +418,9 @@
   border-bottom:1px solid var(--mavi-line);padding-bottom:1px}
 .belge-serit a:hover{border-bottom-color:var(--mavi)}
 @media print{.indir,.belge-serit{display:none}}
+
+
+
 
 </style>
 </head>
@@ -739,13 +742,25 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
             <div class="ayar-s dikey" id="seviyeSatir">
               <label class="ayar-e" for="sesSeviye">Ses seviyesi
-                <output id="seviyeYazi">%60</output></label>
-              <input type="range" id="sesSeviye" min="0" max="100" step="5" value="60"
+                <output id="seviyeYazi">%30</output></label>
+              <input type="range" id="sesSeviye" min="0" max="100" step="5" value="30"
                      aria-label="Ses seviyesi">
             </div>
 
-            <p class="ayar-not">Seviyeyi değiştirdikçe örnek ses duyarsınız.
-               Tercihleriniz bu tarayıcıda hatırlanır.</p>
+            <div class="ayar-s">
+              <label class="ayar-e" for="ambAnahtar">Ambiyans müziği</label>
+              <button type="button" id="ambAnahtar" class="anahtar" role="switch"
+                      aria-checked="false"><span></span></button>
+            </div>
+
+            <div class="ayar-s dikey" id="ambSeviyeSatir" data-pasif="1">
+              <label class="ayar-e" for="ambSeviye">Müzik seviyesi
+                <output id="ambSeviyeYazi">%20</output></label>
+              <input type="range" id="ambSeviye" min="0" max="100" step="5" value="20"
+                     aria-label="Müzik seviyesi">
+            </div>
+
+<p class="ayar-not">Ambiyans; dem, ney, kanun ve def katmanlarıyla Hicaz makamında canlı üretilir — kayıt değildir, kendini tekrar etmez. Tercihleriniz bu tarayıcıda hatırlanır.</p>
           </div>
         </div>
       <div class="seg" data-mufredat role="group" aria-label="Görünüm">
@@ -2378,7 +2393,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   if(!dugme||!panel) return;
 
   var A_SES='enp-ses', A_SEV='enp-ses-seviye';
-  var acik=true, seviye=60;
+  var acik=true, seviye=30;
   try{
     if(localStorage.getItem(A_SES)==='kapali') acik=false;
     var s=parseInt(localStorage.getItem(A_SEV),10);
@@ -2474,6 +2489,266 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
     if(e.target.closest(SEC)){ ton(SECIM); return; }
     if(e.target.closest(EYL)){ ton(EYLEM); }
   }, true);
+})();
+</script>
+
+<script>
+/* ---- Hicaz ambiyans: dem + ney + kanun + def, canlı üretim ---- */
+(function(){
+  var anahtar=document.getElementById('ambAnahtar');
+  var kaydirak=document.getElementById('ambSeviye');
+  var yazi=document.getElementById('ambSeviyeYazi');
+  var satir=document.getElementById('ambSeviyeSatir');
+  if(!anahtar||!kaydirak) return;
+
+  var A_SEV='enp-amb-seviye';
+  var seviye=20, caliyor=false;
+  try{ var s=parseInt(localStorage.getItem(A_SEV),10);
+       if(!isNaN(s)&&s>=0&&s<=100) seviye=s; }catch(e){}
+
+  var c=null, ana=null, yankiGiris=null, surekli=[], saat=null;
+  var VURUS=60/64;                     /* ~64 vuruş/dk — sakin ama yürüyen */
+  var sonraki=0, sayac=0;
+
+  /* Hicaz: re karar — re mi♭ fa♯ sol la si♭ do re mi♭ fa♯ */
+  var DIZI=[293.66,311.13,369.99,392.00,440.00,466.16,523.25,587.33,622.25,739.99];
+  var yer=3;
+
+  function baglam(){
+    if(!c){ try{ c=new (window.AudioContext||window.webkitAudioContext)(); }
+            catch(e){ return null; } }
+    if(c.state==='suspended') c.resume();
+    return c;
+  }
+
+  function gurultu(sn, pembe){
+    var n=Math.max(1,Math.floor(c.sampleRate*sn));
+    var b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0), son=0;
+    for(var i=0;i<n;i++){
+      var beyaz=Math.random()*2-1;
+      if(pembe){ son=(son*0.94)+(beyaz*0.06); d[i]=son*3.2; }
+      else d[i]=beyaz;
+    }
+    return b;
+  }
+
+  /* sentetik yankı — mekân hissi */
+  function yankiKur(){
+    var sn=2.6, n=Math.floor(c.sampleRate*sn);
+    var b=c.createBuffer(2,n,c.sampleRate);
+    for(var k=0;k<2;k++){
+      var d=b.getChannelData(k);
+      for(var i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6);
+    }
+    var conv=c.createConvolver(); conv.buffer=b;
+    var islak=c.createGain(); islak.gain.value=0.34;
+    conv.connect(islak); islak.connect(ana);
+    yankiGiris=c.createGain(); yankiGiris.gain.value=1;
+    yankiGiris.connect(conv);
+  }
+
+  function bagla(dugum, kuru){
+    var g=c.createGain(); g.gain.value=kuru;
+    dugum.connect(g); g.connect(ana); dugum.connect(yankiGiris);
+  }
+
+  /* --- NEY: uzun, kayarak bağlanan ezgi --- */
+  function ney(frekans, oncekiFrekans, t, sure){
+    var atak=0.34, birak=sure*0.5;
+    var o=c.createOscillator(); o.type='sine';
+    if(oncekiFrekans){                       /* portamento — ney'in kaydırması */
+      o.frequency.setValueAtTime(oncekiFrekans,t);
+      o.frequency.exponentialRampToValueAtTime(frekans,t+0.13);
+    } else o.frequency.setValueAtTime(frekans,t);
+
+    var lfo=c.createOscillator(); lfo.type='sine'; lfo.frequency.value=4.8;
+    var lfoK=c.createGain(); lfoK.gain.value=frekans*0.007;
+    lfo.connect(lfoK); lfoK.connect(o.frequency);
+
+    var o2=c.createOscillator(); o2.type='sine'; o2.frequency.setValueAtTime(frekans*2,t);
+    var g2=c.createGain(); g2.gain.value=0.10;
+
+    var nef=c.createBufferSource(); nef.buffer=gurultu(sure+0.3,true);
+    var nefF=c.createBiquadFilter(); nefF.type='bandpass';
+    nefF.frequency.value=frekans*2.6; nefF.Q.value=1.0;
+    var nefG=c.createGain(); nefG.gain.value=0.06;
+
+    var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2100;
+    var g=c.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.42,t+atak);
+    g.gain.setValueAtTime(0.42,t+sure-birak);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+sure);
+
+    o.connect(lp); o2.connect(g2); g2.connect(lp);
+    nef.connect(nefF); nefF.connect(nefG); nefG.connect(lp);
+    lp.connect(g); bagla(g,0.9);
+
+    o.start(t); o2.start(t); lfo.start(t); nef.start(t);
+    o.stop(t+sure+0.1); o2.stop(t+sure+0.1); lfo.stop(t+sure+0.1);
+  }
+
+  /* --- KANUN: kısa, tel gibi çekilen not --- */
+  function kanun(frekans, t, guc){
+    var sure=1.5;
+    var o=c.createOscillator(); o.type='triangle'; o.frequency.value=frekans;
+    var o2=c.createOscillator(); o2.type='sine'; o2.frequency.value=frekans*3.01;
+    var g2=c.createGain(); g2.gain.value=0.16;
+    var lp=c.createBiquadFilter(); lp.type='lowpass';
+    lp.frequency.setValueAtTime(4200,t);
+    lp.frequency.exponentialRampToValueAtTime(900,t+sure);
+    var g=c.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.30*guc,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+sure);
+    o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); bagla(g,0.75);
+    o.start(t); o2.start(t); o.stop(t+sure); o2.stop(t+sure);
+  }
+
+  /* --- DEF: yumuşak çerçeve davul --- */
+  function def(t, tok){
+    var o=c.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(tok?150:96,t);
+    o.frequency.exponentialRampToValueAtTime(tok?90:52,t+0.13);
+    var og=c.createGain();
+    og.gain.setValueAtTime(tok?0.16:0.34,t);
+    og.gain.exponentialRampToValueAtTime(0.0001,t+(tok?0.14:0.30));
+
+    var n=c.createBufferSource(); n.buffer=gurultu(0.09,false);
+    var nf=c.createBiquadFilter(); nf.type='bandpass';
+    nf.frequency.value=tok?2400:1200; nf.Q.value=0.9;
+    var ng=c.createGain();
+    ng.gain.setValueAtTime(tok?0.09:0.05,t);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+
+    var g=c.createGain();
+    o.connect(og); og.connect(g); n.connect(nf); nf.connect(ng); ng.connect(g);
+    bagla(g,0.6);
+    o.start(t); n.start(t); o.stop(t+0.4);
+  }
+
+  /* --- zamanlayıcı: ileriye dönük planlama --- */
+  var sonNey=0;
+  function planla(){
+    if(!caliyor) return;
+    var ufuk=c.currentTime+0.35;
+    while(sonraki < ufuk){
+      var t=sonraki, o=sayac%8;      /* 8 vuruşluk döngü */
+
+      /* def — 1 ve 5'te tok, 3 ve 7'de ince */
+      if(o===0||o===4) def(t,false);
+      else if(o===2||o===6) def(t,true);
+
+      /* kanun — kırık arpej, döngünün belli yerlerinde */
+      if(o===0||o===3||o===5){
+        var taban=Math.max(0,Math.min(DIZI.length-1,yer-2));
+        kanun(DIZI[taban], t, 1);
+        kanun(DIZI[Math.min(DIZI.length-1,taban+2)], t+VURUS*0.5, 0.7);
+      }
+      if(o===6) kanun(DIZI[Math.min(DIZI.length-1,yer+2)], t+VURUS*0.5, 0.55);
+
+      /* ney — iki vuruşta bir civarı, gezinerek */
+      if(t-sonNey > VURUS*1.8 && Math.random()<0.75){
+        var onceki=DIZI[yer];
+        var adim=[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)];
+        yer=Math.max(0,Math.min(DIZI.length-1,yer+adim));
+        if(Math.random()<0.18) yer=0;
+        ney(DIZI[yer], onceki, t, VURUS*(2+Math.floor(Math.random()*3)));
+        sonNey=t;
+      }
+
+      sayac++; sonraki+=VURUS;
+    }
+    saat=setTimeout(planla,110);
+  }
+
+  function baslat(){
+    if(!baglam()) return false;
+    ana=c.createGain();
+    ana.gain.setValueAtTime(0.0001,c.currentTime);
+    ana.gain.exponentialRampToValueAtTime(0.30*(seviye/100)||0.0001,c.currentTime+2.2);
+    ana.connect(c.destination);
+    yankiKur();
+
+    /* dem — tonik ve beşli, yavaş nefes */
+    [146.83,220.00].forEach(function(f,i){
+      var o=c.createOscillator(); o.type='sine'; o.frequency.value=f;
+      var lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=760;
+      var g=c.createGain(); g.gain.value=i===0?0.15:0.09;
+      var lfo=c.createOscillator(); lfo.type='sine'; lfo.frequency.value=0.06+i*0.025;
+      var lfoK=c.createGain(); lfoK.gain.value=g.gain.value*0.4;
+      lfo.connect(lfoK); lfoK.connect(g.gain);
+      o.connect(lp); lp.connect(g); g.connect(ana);
+      o.start(); lfo.start(); surekli.push(o,lfo);
+    });
+
+    caliyor=true; sayac=0; sonNey=0; yer=3;
+    sonraki=c.currentTime+0.6;
+    planla();
+    return true;
+  }
+
+  function durdur(){
+    caliyor=false; clearTimeout(saat);
+    if(ana&&c){
+      var t=c.currentTime;
+      ana.gain.cancelScheduledValues(t);
+      ana.gain.setValueAtTime(Math.max(ana.gain.value,0.0001),t);
+      ana.gain.exponentialRampToValueAtTime(0.0001,t+1.5);
+      var eski=surekli.slice(); surekli=[];
+      setTimeout(function(){ eski.forEach(function(d){ try{d.stop();}catch(e){} }); },1700);
+    }
+  }
+
+  function yansit(){
+    anahtar.setAttribute('aria-checked', caliyor?'true':'false');
+    kaydirak.value=seviye; yazi.textContent='%'+seviye;
+    satir.setAttribute('data-pasif', caliyor?'0':'1');
+  }
+  yansit();
+
+  anahtar.addEventListener('click',function(){
+    if(caliyor) durdur(); else if(!baslat()) return;
+    yansit();
+  });
+  kaydirak.addEventListener('input',function(){
+    seviye=+kaydirak.value; yansit();
+    try{ localStorage.setItem(A_SEV,String(seviye)); }catch(e){}
+    if(caliyor&&ana&&c){
+      ana.gain.cancelScheduledValues(c.currentTime);
+      ana.gain.setTargetAtTime(0.30*(seviye/100)||0.0001,c.currentTime,0.2);
+    }
+  });
+
+  /* --- ilk açılışta kendiliğinden başlat ---
+     Tarayıcılar dokunmadan ses açmaya izin vermez; engellenirse
+     ilk tıklama/dokunuşta devreye girer. Kullanıcı kapatırsa bir daha denenmez. */
+  var A_ACIK='enp-amb-acik', otoIzin=true;
+  try{ if(localStorage.getItem(A_ACIK)==='kapali') otoIzin=false; }catch(e){}
+
+  anahtar.addEventListener('click',function(){
+    otoIzin=caliyor;
+    try{ localStorage.setItem(A_ACIK, caliyor?'acik':'kapali'); }catch(e){}
+  });
+
+  function otoDene(){
+    if(!otoIzin||caliyor) return;
+    if(baslat()) yansit();
+  }
+  otoDene();
+
+  var tetik=function(){
+    if(c && c.state==='suspended'){ try{ c.resume(); }catch(e){} }
+    otoDene();
+    if(c && c.state==='running'){
+      ['pointerdown','keydown','touchstart'].forEach(function(o){
+        document.removeEventListener(o,tetik,true);
+      });
+    }
+  };
+  ['pointerdown','keydown','touchstart'].forEach(function(o){
+    document.addEventListener(o,tetik,true);
+  });
 })();
 </script>
 </body>
