@@ -366,7 +366,7 @@
 .ayar-d:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
 .ayar-d svg{width:19px;height:19px}
 
-.ayar-p{position:absolute;top:calc(100% + 8px);right:0;z-index:40;width:270px;
+.ayar-p{position:absolute;top:calc(100% + 8px);left:0;z-index:40;width:270px;
   background:var(--surface);border:1px solid var(--line);border-radius:13px;
   box-shadow:var(--shadow);padding:16px 17px}
 .ayar-bas{margin:0 0 13px;font:700 14px/1.2 Bitter,Georgia,serif;color:var(--ink)}
@@ -473,7 +473,78 @@
 @media (max-width:620px){ .hr-cerceve{padding:10px} .hr-panel{padding:16px} }
 @media print{ .hr-secim{display:none} }
 
+
+.ts-blok{margin:36px 0 30px;padding-top:28px;border-top:1px solid var(--line)}
+.ts-blok>h3{font:700 20px/1.25 Bitter,Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.ts-giris{margin:0 0 22px;color:var(--ink2)}
+
+.ts-bas{background:var(--yesil);color:#fff;border-radius:14px;padding:22px 24px;
+  text-align:center;max-width:430px;margin:0 auto}
+.ts-bas-u{margin:0;font:600 10.5px/1 "Source Sans 3",sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;opacity:.85}
+.ts-bas h4{margin:9px 0 6px;font:700 24px/1.2 Bitter,Georgia,serif;color:#fff}
+.ts-bas-k{margin:0;font-size:16px;opacity:.95}
+.ts-baglanti{width:2px;height:26px;background:var(--yesil-line);margin:0 auto}
+
+.ts-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px}
+
+/* her birimin kendi rengi: --u açık tema, --ud koyu tema */
+.ts-k{--acc:var(--u);background:var(--surface);border:1px solid var(--line);
+  border-top:3px solid var(--acc);border-radius:4px 4px 12px 12px;padding:16px 18px}
+:root[data-theme="dark"] .ts-k{--acc:var(--ud)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .ts-k{--acc:var(--ud)}
+}
+.ts-k.ts-eksik{border-style:dashed;border-top-style:solid}
+
+.ts-ust{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ts-rozet{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  color:var(--acc);background:var(--sunk)}
+@supports (background:color-mix(in srgb,red 10%,transparent)){
+  .ts-rozet{background:color-mix(in srgb,var(--acc) 13%,transparent)}
+}
+.ts-ikon{width:20px;height:20px}
+.ts-birim{margin:0;font:600 10.5px/1.25 "Source Sans 3",sans-serif;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--acc)}
+
+.ts-adlar{display:flex;flex-direction:column;gap:4px}
+.ts-ad{margin:0;font:600 17.5px/1.3 Bitter,Georgia,serif;color:var(--ink)}
+.ts-ad.ts-bos{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:14.5px;
+  font-style:italic;color:var(--ink3)}
+.ts-g{margin:13px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.ts-g li{position:relative;padding-left:15px;font-size:13.5px;color:var(--ink2)}
+.ts-g li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--acc);opacity:.55}
+.ts-not{margin:22px 0 0;background:var(--warn-bg);border:1px dashed var(--warn-line);
+  border-radius:11px;padding:14px 16px;font-size:14px;color:var(--warn);max-width:66ch}
+
+@media (max-width:620px){
+  .ts-bas{padding:18px 20px}
+  .ts-izgara{grid-template-columns:1fr}
+}
+@media print{ .ts-izgara{grid-template-columns:repeat(2,1fr)} .ts-k{break-inside:avoid} } }
+
+
+.tema-secim{display:flex;gap:6px;background:var(--sunk);border:1px solid var(--line);
+  border-radius:9px;padding:3px}
+.tema-secim button{flex:1;appearance:none;border:0;background:transparent;
+  color:var(--ink2);font:600 13.5px/1 "Source Sans 3",sans-serif;padding:9px 6px;
+  border-radius:6px;cursor:pointer;transition:background .15s,color .15s}
+.tema-secim button[aria-pressed="true"]{background:var(--surface);color:var(--ink);
+  box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.tema-secim button:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
+
 </style>
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('enp-tema')||'acik';
+    if(t==='acik') document.documentElement.setAttribute('data-theme','light');
+    else if(t==='koyu') document.documentElement.setAttribute('data-theme','dark');
+    else document.documentElement.removeAttribute('data-theme');
+  }catch(e){ document.documentElement.setAttribute('data-theme','light'); }
+})();
+</script>
 </head>
 <body>
 <style>
@@ -784,6 +855,16 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
           <div id="ayarPanel" class="ayar-p" hidden>
             <p class="ayar-bas">Ayarlar</p>
+
+            
+            <div class="ayar-s dikey">
+              <span class="ayar-e">Tema</span>
+              <div class="tema-secim">
+                <button type="button" data-tema="acik" aria-pressed="true">Açık</button>
+                <button type="button" data-tema="koyu" aria-pressed="false">Koyu</button>
+                <button type="button" data-tema="sistem" aria-pressed="false">Sistem</button>
+              </div>
+            </div>
 
             <div class="ayar-s">
               <label class="ayar-e" for="sesAnahtar">Tıklama sesi</label>
@@ -1913,6 +1994,23 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         <strong>ENP Global</strong> markasıyla küresel ölçekte sürdürülür.</p>
       </div>
 
+      
+      <div class="ts-blok">
+        <h3>Teşkilat Şeması</h3>
+        <p class="ts-giris">Genç Gelişim Birimi'nin yapısı ve sorumluları.</p>
+
+        <div class="ts-bas">
+          <p class="ts-bas-u">Birim Sorumlusu</p>
+          <h4>Genç Gelişim Birimi</h4>
+          <p class="ts-bas-k">Fatih Karakurt</p>
+        </div>
+
+        <div class="ts-baglanti" aria-hidden="true"></div>
+
+        <div class="ts-izgara"><article class="ts-k" style="--u:#0E7490;--ud:#5CBBD6"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span><p class="ts-birim">Hanım Sorumlusu</p></div><div class="ts-adlar"><p class="ts-ad">Semra Atay Lider</p></div></article><article class="ts-k ts-eksik" style="--u:#6D4AA8;--ud:#B39BE2"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><p class="ts-birim">Paydaşlar</p></div><div class="ts-adlar"><p class="ts-ad ts-bos">Sorumlu belirlenmedi</p></div><ul class="ts-g"><li>Kulüp ve dernekler</li></ul></article><article class="ts-k" style="--u:#C2410C;--ud:#F0915A"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7C10.5 5.8 8.6 5.2 6 5.2A2 2 0 0 0 4 7.2v9.6a2 2 0 0 0 2 2c2.6 0 4.5.6 6 1.8"/><path d="M12 7c1.5-1.2 3.4-1.8 6-1.8a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2c-2.6 0-4.5.6-6 1.8"/><path d="M12 7v13.6"/></svg></span><p class="ts-birim">İlkokul</p></div><div class="ts-adlar"><p class="ts-ad">M. Zahid Yöney Lider</p><p class="ts-ad">Duygu Lider</p></div><ul class="ts-g"><li>Ünite buluşmaları</li><li>Ünite etkinlikleri</li><li>Aktif liderler</li></ul></article><article class="ts-k" style="--u:#1553A8;--ud:#7FB0EE"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.2 12 5l9.5 4.2L12 13.4 2.5 9.2z"/><path d="M6.5 11.2v4.4c0 1.6 2.5 2.9 5.5 2.9s5.5-1.3 5.5-2.9v-4.4"/><path d="M21.5 9.2v5"/></svg></span><p class="ts-birim">Ortaokul</p></div><div class="ts-adlar"><p class="ts-ad">Ahmet Uzun Lider</p><p class="ts-ad">Esmanur Lider</p></div><ul class="ts-g"><li>Ünite buluşmaları</li><li>Ünite etkinlikleri</li><li>Aktif liderler</li></ul></article><article class="ts-k ts-eksik" style="--u:#2E7D32;--ud:#7FC482"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19h18L12 4z"/><path d="M12 10.5 16.5 19h-9L12 10.5z"/><path d="M3 19h18"/></svg></span><p class="ts-birim">Organizasyonlar</p></div><div class="ts-adlar"><p class="ts-ad ts-bos">Sorumlu belirlenmedi</p></div><ul class="ts-g"><li>Kamplar</li><li>Piknikler</li><li>Fidan dikimi</li><li>Doğa yürüyüşü</li><li>Lider buluşmaları</li></ul></article><article class="ts-k" style="--u:#A83250;--ud:#E88FA3"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span><p class="ts-birim">Projeler</p></div><div class="ts-adlar"><p class="ts-ad">Rümeysa Şener Lider</p></div><ul class="ts-g"><li>Merkezi projelerin uygulanması</li></ul></article><article class="ts-k" style="--u:#8F5E0A;--ud:#DCB169"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h5v-4"/><path d="M8 15h5v-4"/><path d="M13 11h5V7"/><path d="M16.5 4.5 20.5 7l-2.6 2.8"/></svg></span><p class="ts-birim">Lider Gelişim</p></div><div class="ts-adlar"><p class="ts-ad">Salih Özüduruk Lider</p></div></article><article class="ts-k" style="--u:#4139A8;--ud:#A39BEE"><div class="ts-ust"><span class="ts-rozet"><svg class="ts-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6"/><path d="M16.8 3.6 20.4 7.2 13.4 14.2l-4 .4.4-4 7-7z"/></svg></span><p class="ts-birim">İçerik Geliştirme</p></div><div class="ts-adlar"><p class="ts-ad">Semih Efe Lider</p></div></article></div>
+        <p class="ts-not"><b>Eksik bilgi:</b> Paydaşlar ve Organizasyonlar biriminin sorumlusu henüz eklenmedi. Ayrıca Duygu ve Esmanur'un soyadları bekleniyor.</p>
+      </div>
+
       <div class="iletisim">
         <h3>İletişim</h3>
         <div class="il-satir">
@@ -2838,10 +2936,22 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   yansit();
 
   /* panel aç/kapa */
+  function panelKonumla(){
+    panel.style.left='0px';
+    var bosluk=10, ekran=document.documentElement.clientWidth;
+    var r=panel.getBoundingClientRect();
+    var tasma=r.right-(ekran-bosluk);
+    if(tasma>0){ panel.style.left=(-tasma)+'px'; r=panel.getBoundingClientRect(); }
+    if(r.left<bosluk){
+      panel.style.left=((parseFloat(panel.style.left)||0)+(bosluk-r.left))+'px';
+    }
+  }
   function panelAc(ac){
     panel.hidden=!ac;
     dugme.setAttribute('aria-expanded', ac?'true':'false');
+    if(ac) panelKonumla();
   }
+  window.addEventListener('resize',function(){ if(!panel.hidden) panelKonumla(); });
   dugme.addEventListener('click',function(e){
     e.stopPropagation();
     panelAc(panel.hidden);
@@ -3230,6 +3340,34 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         x.setAttribute('aria-pressed', x.dataset.hrKademe===kademe?'true':'false');
       });
       ciz();
+    });
+  });
+})();
+</script>
+<script>
+/* ---- tema: açık / koyu / sistem ---- */
+(function(){
+  var dugmeler=document.querySelectorAll('[data-tema]');
+  if(!dugmeler.length) return;
+  var ANAHTAR='enp-tema', secim='acik';
+  try{ var k=localStorage.getItem(ANAHTAR); if(k) secim=k; }catch(e){}
+
+  function uygula(){
+    var kok=document.documentElement;
+    if(secim==='acik') kok.setAttribute('data-theme','light');
+    else if(secim==='koyu') kok.setAttribute('data-theme','dark');
+    else kok.removeAttribute('data-theme');
+    dugmeler.forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.tema===secim?'true':'false');
+    });
+  }
+  uygula();
+
+  dugmeler.forEach(function(b){
+    b.addEventListener('click',function(){
+      secim=b.dataset.tema;
+      try{ localStorage.setItem(ANAHTAR,secim); }catch(e){}
+      uygula();
     });
   });
 })();
