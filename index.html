@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ENP Ekim Müfredatı</title>
-<meta name="description" content="ENP eğitim programı Ekim ayı müfredatı — ilkokul ve ortaokul için dört hafta, üç modül, ders, atölye ve oyun içerikleri.">
+<title>İstanbul Genç Gelişim Birimi</title>
+<meta name="description" content="İstanbul Genç Gelişim Birimi — ilkokul ve ortaokul için hazırlanan aylık müfredat: dersler, atölyeler ve oyunlar.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2E7D32" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101410" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ENP Ekim">
-<meta property="og:title" content="ENP Ekim Müfredatı">
+<meta name="apple-mobile-web-app-title" content="Genç Gelişim Birimi">
+<meta property="og:title" content="İstanbul Genç Gelişim Birimi">
 <meta property="og:description" content="Dört hafta, üç modül, iki kademe. Ders, atölye ve oyun içerikleri.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://semihefe55.github.io/enp-ekim/">
-<meta property="og:site_name" content="ENP Eğitim Programı">
+<meta property="og:site_name" content="İstanbul Genç Gelişim Birimi">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://semihefe55.github.io/enp-ekim/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ENP Ekim Müfredatı — ilkokul ve ortaokul için dört haftalık program">
+<meta property="og:image:alt" content="İstanbul Genç Gelişim Birimi — ilkokul ve ortaokul müfredatı">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ENP Ekim Müfredatı">
+<meta name="twitter:title" content="İstanbul Genç Gelişim Birimi">
 <meta name="twitter:description" content="İlkokul ve ortaokul için dört hafta, üç modül, 24 ders ve etkinlik.">
 <meta name="twitter:image" content="https://semihefe55.github.io/enp-ekim/og.png">
 
@@ -534,6 +534,46 @@
   box-shadow:0 1px 2px rgba(0,0,0,.09)}
 .tema-secim button:focus-visible{outline:2px solid var(--yesil);outline-offset:2px}
 
+
+.ay-serit{display:flex;gap:6px;overflow-x:auto;padding:4px;margin:0 0 20px;
+  background:var(--sunk);border:1px solid var(--line);border-radius:11px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ay-serit::-webkit-scrollbar{display:none}
+.ay-serit button{flex:none;appearance:none;border:0;background:transparent;cursor:pointer;
+  border-radius:8px;padding:9px 14px;display:flex;flex-direction:column;align-items:center;
+  gap:1px;transition:background .15s,color .15s}
+.ay-ad{font:600 14.5px/1.2 "Source Sans 3",sans-serif;color:var(--ink2)}
+.ay-yil{font:400 10.5px/1 "Source Sans 3",sans-serif;color:var(--ink3);
+  font-variant-numeric:tabular-nums}
+.ay-serit button.ay-bos .ay-ad{color:var(--ink3)}
+.ay-serit button:hover{background:var(--surface)}
+.ay-serit button[aria-current="true"]{background:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.ay-serit button[aria-current="true"] .ay-ad{color:var(--yesil)}
+.ay-serit button.ay-hazir .ay-ad::after{content:"";display:inline-block;width:5px;height:5px;
+  border-radius:50%;background:var(--yesil);margin-left:5px;vertical-align:middle}
+.ay-serit button:focus-visible{outline:2px solid var(--yesil);outline-offset:1px}
+
+.ay-bos-k{background:var(--surface);border:1px dashed var(--line);border-radius:14px;
+  padding:26px 24px;text-align:center}
+.ay-bos-e{display:block;font:600 11px/1 "Source Sans 3",sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.ay-bos-k h3{font:700 22px/1.25 Bitter,Georgia,serif;color:var(--ink);margin:0 0 8px;
+  text-wrap:balance}
+.ay-bos-k>p{margin:0 auto;color:var(--ink2);max-width:52ch}
+.ay-iskelet{margin:22px auto 0;max-width:420px;text-align:left;background:var(--sunk);
+  border-radius:11px;padding:16px 18px}
+.ay-isk-b{margin:0 0 10px;font:600 11px/1 "Source Sans 3",sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink3)}
+.ay-iskelet ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.ay-iskelet li{position:relative;padding-left:16px;font-size:14px;color:var(--ink2)}
+.ay-iskelet li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--yesil-line)}
+.ay-iskelet b{color:var(--ink)}
+@media print{ .ay-serit{display:none} }
+
+.fgrid.uclu{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.fgrid.uclu{grid-template-columns:1fr}}
 </style>
 <script>
 (function(){
@@ -821,10 +861,9 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
 <div class="wrap">
   <header class="top">
-    <p class="eyebrow">ENP Eğitim Programı</p>
-    <h1>Ekim Müfredatı</h1>
-    <p class="lede">Dört hafta, üç modül, iki kademe. Her hafta bir ders, bir atölye
-      ve bir oyunla işlenir. Haftayı ve kademeyi seçin, modüle tıklayarak açın.</p>
+    <p class="eyebrow">İstanbul Genç Gelişim Birimi</p>
+    <h1>2026-2027 Müfredatı</h1>
+    <p class="lede">Öğretim yılı boyunca her ay dört hafta, her haftada üç modül. Aşağıdan ay ve hafta seçin, modüle tıklayarak açın. Yeşil noktalı aylar hazırdır.</p>
     <div class="serit"></div>
     <div class="toggles" id="anaSecim">
       <div class="seg" role="group" aria-label="Görünüm">
@@ -902,7 +941,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
   </header>
 
   
-      <div class="ara-kutu">
+      <nav class="ay-serit" aria-label="Öğretim yılı ayları"><button type="button" data-ay="eylul" class="ay-bos" title="Eylül 2026"><span class="ay-ad">Eylül</span><span class="ay-yil">2026</span></button><button type="button" data-ay="ekim" aria-current="true" class="ay-hazir" title="Ekim 2026"><span class="ay-ad">Ekim</span><span class="ay-yil">2026</span></button><button type="button" data-ay="kasim" class="ay-bos" title="Kasım 2026"><span class="ay-ad">Kasım</span><span class="ay-yil">2026</span></button><button type="button" data-ay="aralik" class="ay-bos" title="Aralık 2026"><span class="ay-ad">Aralık</span><span class="ay-yil">2026</span></button><button type="button" data-ay="ocak" class="ay-bos" title="Ocak 2027"><span class="ay-ad">Ocak</span><span class="ay-yil">2027</span></button><button type="button" data-ay="subat" class="ay-bos" title="Şubat 2027"><span class="ay-ad">Şubat</span><span class="ay-yil">2027</span></button><button type="button" data-ay="mart" class="ay-bos" title="Mart 2027"><span class="ay-ad">Mart</span><span class="ay-yil">2027</span></button><button type="button" data-ay="nisan" class="ay-bos" title="Nisan 2027"><span class="ay-ad">Nisan</span><span class="ay-yil">2027</span></button><button type="button" data-ay="mayis" class="ay-bos" title="Mayıs 2027"><span class="ay-ad">Mayıs</span><span class="ay-yil">2027</span></button><button type="button" data-ay="haziran" class="ay-bos" title="Haziran 2027"><span class="ay-ad">Haziran</span><span class="ay-yil">2027</span></button></nav><div id="ayBos"><div class="ay-bos-k" data-ay="eylul" hidden><span class="ay-bos-e">Eylül 2026</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>Okulların açılışı ve tanışma dönemi</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="kasim" hidden><span class="ay-bos-e">Kasım 2026</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="aralik" hidden><span class="ay-bos-e">Aralık 2026</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="ocak" hidden><span class="ay-bos-e">Ocak 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>Yarıyıl tatili bu aya denk gelir</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="subat" hidden><span class="ay-bos-e">Şubat 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="mart" hidden><span class="ay-bos-e">Mart 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="nisan" hidden><span class="ay-bos-e">Nisan 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="mayis" hidden><span class="ay-bos-e">Mayıs 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>İçerik hazırlandığında burada görünecek.</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div><div class="ay-bos-k" data-ay="haziran" hidden><span class="ay-bos-e">Haziran 2027</span><h3>Bu ayın müfredatı henüz hazırlanmadı</h3><p>Yıl sonu ve değerlendirme</p><div class="ay-iskelet"><p class="ay-isk-b">Hazırlandığında şu yapıda olacak</p><ul><li><b>4 hafta</b> — her haftanın kendi teması</li><li><b>3 modül</b> — Yeşil ders, Turuncu atölye, Mavi oyun</li><li><b>2 kademe</b> — ilkokul ve ortaokul için ayrı metinler</li><li>Toplam <b>24 belge</b> ve Word çıktıları</li></ul></div></div></div>
+  <div class="ara-kutu">
         <svg class="ara-i" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -1875,7 +1915,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
             <select name="ilce" required><option value="">Seçiniz…</option><option>Adalar</option><option>Arnavutköy</option><option>Ataşehir</option><option>Avcılar</option><option>Bağcılar</option><option>Bahçelievler</option><option>Bakırköy</option><option>Başakşehir</option><option>Bayrampaşa</option><option>Beşiktaş</option><option>Beykoz</option><option>Beylikdüzü</option><option>Beyoğlu</option><option>Büyükçekmece</option><option>Çatalca</option><option>Çekmeköy</option><option>Esenler</option><option>Esenyurt</option><option>Eyüpsultan</option><option>Fatih</option><option>Gaziosmanpaşa</option><option>Güngören</option><option>Kadıköy</option><option>Kâğıthane</option><option>Kartal</option><option>Küçükçekmece</option><option>Maltepe</option><option>Pendik</option><option>Sancaktepe</option><option>Sarıyer</option><option>Silivri</option><option>Sultanbeyli</option><option>Sultangazi</option><option>Şile</option><option>Şişli</option><option>Tuzla</option><option>Ümraniye</option><option>Üsküdar</option><option>Zeytinburnu</option></select></label>
         </div>
 
-        <div class="fgrid">
+        <div class="fgrid uclu">
+          <label class="f"><span>Ay <b>*</b></span><select name="ay" required><option>Eylül</option><option selected>Ekim</option><option>Kasım</option><option>Aralık</option><option>Ocak</option><option>Şubat</option><option>Mart</option><option>Nisan</option><option>Mayıs</option><option>Haziran</option></select></label>
           <label class="f"><span>Ders tarihi <b>*</b></span>
             <input type="date" name="tarih" required></label>
           <label class="f"><span>Katılan öğrenci sayısı <b>*</b></span>
@@ -1932,7 +1973,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         <div id="hataKutusu" class="note warn" hidden></div>
 
         <button type="submit" id="gonderBtn" class="gonder">Raporu Gönder</button>
-        <p class="hint" style="text-align:center">Gönderdiğinizde bilgiler doğrudan ENP ekibine ulaşır.</p>
+        <p class="hint" style="text-align:center">Gönderdiğinizde bilgiler doğrudan birim ekibine ulaşır.</p>
       </form>
 
       <div id="basarili" class="basarili" hidden>
@@ -1965,33 +2006,28 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       <header class="wk-head">
         <span class="wk-no">Kurumsal</span>
         <h2>Hakkımızda</h2>
-        <p>ENP'yi tanıtan bölüm. Aşağıdaki bilgiler tamamlandığında burası
+        <p>Genç Gelişim Birimi'ni tanıtan bölüm. Aşağıdaki bilgiler tamamlandığında burası
            ziyaretçinin gördüğü metne dönüşecek.</p>
       </header>
 
       <div class="hk-metin">
-        <h3>ENP nedir?</h3>
-        <p><strong>ENP</strong> <em>(Eternal Navigation Police)</em>, SERVER Platformu
-        bünyesinde faaliyet gösteren bir vizyon birimidir. Teknoloji, siber güvenlik ve
-        kişisel gelişim alanlarında gençlere yönelik çalışmalar yürütür.</p>
+        <h3>Genç Gelişim Birimi nedir?</h3>
+        <p><strong>İstanbul Genç Gelişim Birimi</strong>, ilkokul ve ortaokul öğrencilerine yönelik bir eğitim
+        programı yürütür. Öğrencilerin yaşına ve anlayışına göre hazırlanmış İslami içerikli
+        dersler, atölyeler ve oyunlardan oluşur.</p>
 
-        <p class="vurgu">Bu sayfa, ENP'nin <strong>ilkokul ve ortaokul öğrencilerine
-        yönelik eğitim programını</strong> içerir. Öğrencilerin yaşına ve anlayışına göre
-        hazırlanmış İslami içerikli dersler, atölyeler ve oyunlardan oluşur.</p>
-
-        <p>Program üç modül üzerine kuruludur: <strong>Yeşil Modül</strong> ibadet bilinci,
-        ahlak ve güzel davranışları; <strong>Turuncu Modül</strong> etkinlik ve atölyeleri;
-        <strong>Mavi Modül</strong> oyun ve sportif faaliyetleri kapsar. Her ay dört hafta
-        boyunca, her haftada her modülden bir içerik işlenir.</p>
+        <p class="vurgu">Program üç modül üzerine kuruludur: <strong>Yeşil Modül</strong>
+        ibadet bilinci, ahlak ve güzel davranışları; <strong>Turuncu Modül</strong> etkinlik
+        ve atölyeleri; <strong>Mavi Modül</strong> oyun ve sportif faaliyetleri kapsar.
+        Her ay dört hafta boyunca, her haftada her modülden bir içerik işlenir.</p>
 
         <p>İçerikler ilkokul ve ortaokul için ayrı ayrı hazırlanır. İlkokul metinleri
         çocuğun anlayacağı sıcak bir dille, ortaokul metinleri ise öğretmene yönerge
         veren bir ders planı biçiminde yazılır.</p>
 
         <h3>Nerede faaliyet gösteriyoruz?</h3>
-        <p>Başta <strong>Ankara</strong> ve <strong>İstanbul</strong> olmak üzere Türkiye
-        genelinde dijital ve yüz yüze çalışmalar yürütülür. Uluslararası faaliyetler
-        <strong>ENP Global</strong> markasıyla küresel ölçekte sürdürülür.</p>
+        <p>Birim <strong>İstanbul</strong> genelinde okullarda çalışır. Ders veren
+        gönüllü liderler, ilçelerdeki ilkokul ve ortaokullarda haftalık program uygular.</p>
       </div>
 
       
@@ -2033,10 +2069,10 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
         <div class="dolduru-bas">
           <span class="rozet">Doldurulacak</span>
           <h3>Eksik kalan beş bilgi</h3>
-          <p>Bu bilgiler ENP yetkililerinden alınacak. Doldurulunca siteye
+          <p>Bu bilgiler birim yetkililerinden alınacak. Doldurulunca siteye
              işlenecek ve bu kutu kalkacak.</p>
         </div>
-        <div class="alan"><span class="alan-no">1</span><div class="alan-i"><span class="alan-e">Bağlı olduğu kurum</span><span class="alan-h">SERVER Platformu mu, Server Vakfı mı? Tam resmî ad</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">2</span><div class="alan-i"><span class="alan-e">Kuruluş yılı</span><span class="alan-h">ENP'nin okul programı hangi yıl başladı?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">3</span><div class="alan-i"><span class="alan-e">Ulaşılan okul sayısı</span><span class="alan-h">Kaç okulda ders veriliyor?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">4</span><div class="alan-i"><span class="alan-e">Ulaşılan öğrenci sayısı</span><span class="alan-h">Yaklaşık kaç öğrenciye ulaşılıyor?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">5</span><div class="alan-i"><span class="alan-e">Lider sayısı</span><span class="alan-h">Kaç gönüllü lider ders veriyor?</span><div class="bos"></div></div></div>
+        <div class="alan"><span class="alan-no">1</span><div class="alan-i"><span class="alan-e">Bağlı olduğu kurum</span><span class="alan-h">Hangi vakıf/platform bünyesinde? Daha önce ENP adıyla anılan yapıyla bağı sürüyor mu — SERVER Platformu, ENP Global?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">2</span><div class="alan-i"><span class="alan-e">Kuruluş yılı</span><span class="alan-h">Birimin okul programı hangi yıl başladı?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">3</span><div class="alan-i"><span class="alan-e">Ulaşılan okul sayısı</span><span class="alan-h">Kaç okulda ders veriliyor?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">4</span><div class="alan-i"><span class="alan-e">Ulaşılan öğrenci sayısı</span><span class="alan-h">Yaklaşık kaç öğrenciye ulaşılıyor?</span><div class="bos"></div></div></div><div class="alan"><span class="alan-no">5</span><div class="alan-i"><span class="alan-e">Lider sayısı</span><span class="alan-h">Kaç gönüllü lider ders veriyor?</span><div class="bos"></div></div></div>
       </div>
     </section>
 
@@ -2487,6 +2523,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       b.setAttribute('aria-pressed', b.dataset.gorunum===gorunum?'true':'false');
     });
     if(m){ render(); } else { panels.forEach(function(p){ p.hidden=true; }); }
+    if(window.ayUygula) window.ayUygula(m);
   }
   gorunumBtns.forEach(function(b){
     b.addEventListener('click', function(){ gorunum=b.dataset.gorunum; gorunumUygula(); });
@@ -2626,7 +2663,8 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
     var veri={
       ad:form.ad.value.trim(), ilce:form.ilce.value, kademe:secili('kademe'),
-      hafta:secili('hafta'), tarih:form.tarih.value, ogrenci:form.ogrenci.value,
+      hafta:(form.ay.value?form.ay.value+' · ':'')+secili('hafta'),
+      tarih:form.tarih.value, ogrenci:form.ogrenci.value,
       yesil:secili('yesil'), turuncu:secili('turuncu'), mavi:secili('mavi'),
       genel:secili('genel'), aciklama:form.aciklama.value.trim(),
       fotograflar:fotograflar.map(function(f){return {ad:f.ad,tur:f.tur,icerik:f.icerik};}),
@@ -2704,7 +2742,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
 
   <footer class="altbilgi">
     <div class="ab-ic">
-      <p class="ab-ad">ENP Eğitim Programı</p>
+      <p class="ab-ad">İstanbul Genç Gelişim Birimi</p>
       <p class="ab-not">Ekim müfredatı · İlkokul ve ortaokul</p>
     </div>
     <p class="ab-tel">Bu sayfa liderler için hazırlanmıştır.</p>
@@ -3370,6 +3408,55 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#C62828}
       uygula();
     });
   });
+})();
+</script>
+<script>
+/* ---- öğretim yılı: ay seçimi ---- */
+(function(){
+  var serit=document.querySelector('.ay-serit');
+  var bosKutu=document.getElementById('ayBos');
+  if(!serit||!bosKutu) return;
+  var HAZIR={ekim:1};
+  var ay='ekim';
+
+  window.secilenAy=function(){
+    var b=serit.querySelector('button[data-ay="'+ay+'"] .ay-ad');
+    return b?b.textContent.trim():'';
+  };
+
+  window.ayUygula=function(mufredatAcik){
+    serit.hidden=!mufredatAcik;
+    if(!mufredatAcik){ bosKutu.hidden=true; return; }
+    var hazir=!!HAZIR[ay];
+    bosKutu.hidden=hazir;
+    bosKutu.querySelectorAll('.ay-bos-k').forEach(function(k){
+      k.hidden=(k.dataset.ay!==ay);
+    });
+    var arc=document.querySelector('.arc');
+    var bs=document.querySelector('.belge-serit');
+    var kademeSeg=document.querySelectorAll('[data-mufredat]');
+    if(arc) arc.style.display=hazir?'':'none';
+    if(bs) bs.style.display=hazir?'':'none';
+    kademeSeg.forEach(function(e){ e.style.display=hazir?'':'none'; });
+    document.querySelectorAll('.wk').forEach(function(w){
+      if(!hazir) w.style.display='none'; else w.style.display='';
+    });
+    serit.querySelectorAll('button').forEach(function(b){
+      if(b.dataset.ay===ay) b.setAttribute('aria-current','true');
+      else b.removeAttribute('aria-current');
+    });
+  };
+
+  serit.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      ay=b.dataset.ay;
+      window.ayUygula(true);
+      if(!HAZIR[ay]) bosKutu.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+
+  /* ana betik bu dosyadan önce çalıştığı için ilk çağrıyı burada yapıyoruz */
+  window.ayUygula(true);
 })();
 </script>
 </body>
